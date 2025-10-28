@@ -1,0 +1,3894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Transformation Risk Simulator - Complete Assessment</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+        
+        .completion-indicator {
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .completion-bar {
+            background: rgba(255,255,255,0.3);
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .completion-fill {
+            background: #3498db;
+            height: 100%;
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 4px;
+        }
+        
+        .completion-text {
+            margin-top: 10px;
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 40px 60px;
+        }
+        
+        .intro-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .intro-section h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+        }
+        
+        .intro-section p {
+            color: #666;
+            font-size: 1.1em;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .scenario-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 25px;
+            border-left: 5px solid #3498db;
+            transition: all 0.3s ease;
+        }
+        
+        .scenario-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .scenario-number {
+            color: #3498db;
+            font-size: 1em;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .scenario-icon {
+            width: 30px;
+            height: 30px;
+            background: #3498db;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin-right: 10px;
+            font-size: 0.9em;
+        }
+        
+        .scenario-title {
+            font-size: 1.6em;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .scenario-text {
+            font-size: 1.05em;
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 25px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            border-left: 3px solid #e74c3c;
+        }
+        
+        .slider-container {
+            margin: 25px 0;
+        }
+        
+        .scenario-slider {
+            width: 100%;
+            height: 8px;
+            border-radius: 4px;
+            background: #ddd;
+            outline: none;
+            -webkit-appearance: none;
+            margin: 20px 0;
+            cursor: pointer;
+        }
+        
+        .scenario-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background: #3498db;
+            cursor: pointer;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+            transition: all 0.2s ease;
+        }
+        
+        .scenario-slider::-webkit-slider-thumb:hover {
+            background: #2980b9;
+            transform: scale(1.1);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        
+        .scenario-slider::-moz-range-thumb {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background: #3498db;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+        }
+        
+        .slider-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85em;
+            color: #666;
+            margin-top: 10px;
+        }
+        
+        .slider-labels span {
+            flex: 1;
+            text-align: center;
+            padding: 0 10px;
+            font-weight: 500;
+        }
+        
+        .slider-labels span:first-child {
+            text-align: left;
+            color: #e74c3c;
+        }
+        
+        .slider-labels span:last-child {
+            text-align: right;
+            color: #27ae60;
+        }
+        
+        .current-value {
+            text-align: center;
+            margin: 20px 0;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .value-indicator {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 20px;
+            color: white;
+            font-weight: 600;
+            margin-left: 10px;
+            min-width: 50px;
+            transition: all 0.3s ease;
+        }
+        
+        .risk-low { 
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            box-shadow: 0 2px 8px rgba(39, 174, 96, 0.3);
+        }
+        .risk-medium { 
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            box-shadow: 0 2px 8px rgba(243, 156, 18, 0.3);
+        }
+        .risk-high { 
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            box-shadow: 0 2px 8px rgba(231, 76, 60, 0.3);
+        }
+        
+        .organization-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            border-left: 5px solid #9b59b6;
+        }
+        
+        .organization-section h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.6em;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .form-group select,
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-group select:focus,
+        .form-group input:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+        
+        .analyze-section {
+            text-align: center;
+            padding: 40px;
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+        
+        .analyze-btn {
+            background: white;
+            color: #3498db;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            font-weight: 600;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .analyze-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+        
+        .analyze-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .analyze-section h2 {
+            color: white;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+        }
+        
+        .analyze-section p {
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 25px;
+            font-size: 1.1em;
+        }
+        
+        .executive-dashboard {
+            background: #f8f9fa;
+            padding: 40px;
+            border-radius: 15px;
+            margin: 30px 0;
+            border-left: 5px solid #2c3e50;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .chart-container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .chart-container h3 {
+            color: #2c3e50;
+            margin-bottom: 25px;
+            font-size: 1.3em;
+            font-weight: 600;
+        }
+
+        .radar-chart-wrapper {
+            position: relative;
+            margin: 20px auto;
+            width: 350px;
+            height: 350px;
+        }
+
+        .chart-legend {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .legend-color {
+            width: 16px;
+            height: 16px;
+            border-radius: 3px;
+        }
+
+        .risk-matrix {
+            position: relative;
+            width: 350px;
+            height: 350px;
+            margin: 20px auto;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+        }
+
+        .matrix-labels {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .y-label {
+            position: absolute;
+            left: -40px;
+            top: 50%;
+            transform: translateY(-50%) rotate(-90deg);
+            font-size: 0.9em;
+            color: #666;
+            font-weight: 600;
+        }
+
+        .x-label {
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.9em;
+            color: #666;
+            font-weight: 600;
+        }
+
+        .matrix-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            width: 100%;
+            height: 100%;
+        }
+
+        .matrix-quadrant {
+            position: relative;
+            border: 1px solid #ddd;
+            display: flex;
+            align-items: flex-end;
+            justify-content: flex-end;
+            padding: 10px;
+        }
+
+        .quadrant-label {
+            font-size: 0.8em;
+            font-weight: 600;
+            color: #666;
+            opacity: 0.7;
+        }
+
+        .high-impact.low-risk { background: linear-gradient(135deg, #fff3cd, #ffeaa7); }
+        .high-impact.high-risk { background: linear-gradient(135deg, #f8d7da, #fab1a0); }
+        .low-impact.low-risk { background: linear-gradient(135deg, #d1ecf1, #74b9ff); }
+        .low-impact.high-risk { background: linear-gradient(135deg, #f5c6cb, #fd79a8); }
+
+        .risk-point {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #2c3e50;
+            border: 2px solid white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .risk-point:hover {
+            transform: scale(1.3);
+            z-index: 10;
+        }
+
+        .risk-point.critical { background: #e74c3c; }
+        .risk-point.high { background: #f39c12; }
+        .risk-point.medium { background: #3498db; }
+        .risk-point.low { background: #27ae60; }
+
+        .scorecard-container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin: 30px 0;
+        }
+
+        .scorecard-container h3 {
+            color: #2c3e50;
+            margin-bottom: 25px;
+            font-size: 1.3em;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .scorecard-table {
+            width: 100%;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .scorecard-header {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 0.8fr 1fr 1fr;
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            font-weight: 600;
+            font-size: 0.9em;
+        }
+
+        .header-cell {
+            padding: 15px 12px;
+            text-align: center;
+            border-right: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .header-cell:last-child {
+            border-right: none;
+        }
+
+        .header-cell.dimension {
+            text-align: left;
+        }
+
+        .scorecard-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 0.8fr 1fr 1fr;
+            border-bottom: 1px solid #eee;
+            transition: all 0.3s ease;
+        }
+
+        .scorecard-row:hover {
+            background: #f8f9fa;
+            transform: translateX(2px);
+        }
+
+        .cell {
+            padding: 15px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-right: 1px solid #eee;
+            font-size: 0.9em;
+        }
+
+        .cell:last-child {
+            border-right: none;
+        }
+
+        .dimension-cell {
+            justify-content: flex-start;
+            gap: 12px;
+        }
+
+        .dimension-icon {
+            font-size: 1.5em;
+            flex-shrink: 0;
+        }
+
+        .dimension-info {
+            flex-grow: 1;
+        }
+
+        .dimension-title {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 2px;
+        }
+
+        .dimension-subtitle {
+            font-size: 0.8em;
+            color: #666;
+        }
+
+        .score-cell {
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .score-display {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            min-width: 50px;
+            text-align: center;
+        }
+
+        .score-bar {
+            width: 100%;
+            height: 6px;
+            background: #e0e0e0;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .score-fill {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.5s ease;
+        }
+
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            font-weight: 600;
+            color: white;
+            text-align: center;
+        }
+
+        .trend-indicator-large {
+            font-size: 1.8em;
+            font-weight: bold;
+        }
+
+        .trend-up { color: #27ae60; }
+        .trend-down { color: #e74c3c; }
+        .trend-stable { color: #f39c12; }
+
+        .benchmark-cell {
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .benchmark-score {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .benchmark-label {
+            font-size: 0.7em;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .gap-cell {
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .gap-indicator {
+            font-size: 1.1em;
+            font-weight: 600;
+        }
+
+        .gap-indicator.positive {
+            color: #27ae60;
+        }
+
+        .gap-indicator.negative {
+            color: #e74c3c;
+        }
+
+        .gap-label {
+            font-size: 0.7em;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .scorecard-summary {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 2fr;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-top: 2px solid #3498db;
+            font-weight: 600;
+        }
+
+        .summary-cell {
+            padding: 20px 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .summary-title {
+            font-size: 1.1em;
+            color: #2c3e50;
+        }
+
+        .summary-score {
+            padding: 20px 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .overall-score {
+            font-size: 2.2em;
+            font-weight: bold;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+        }
+
+        .overall-grade {
+            font-size: 2em;
+            font-weight: bold;
+            color: #2c3e50;
+            background: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 2px solid #ddd;
+        }
+
+        .summary-status {
+            padding: 20px 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .summary-recommendation {
+            padding: 20px 15px;
+            display: flex;
+            align-items: center;
+            font-size: 0.9em;
+            color: #555;
+            font-style: italic;
+        }
+
+        .insights-panel {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin-top: 30px;
+        }
+
+        .insights-panel h3 {
+            color: #2c3e50;
+            margin-bottom: 25px;
+            font-size: 1.3em;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .insights-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .insight-card {
+            padding: 25px;
+            border-radius: 10px;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .insight-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        }
+
+        .insight-card.strength {
+            background: linear-gradient(135deg, #d5f4e6, #81ecec);
+            border-left: 4px solid #27ae60;
+        }
+
+        .insight-card.risk {
+            background: linear-gradient(135deg, #ffeaa7, #fdcb6e);
+            border-left: 4px solid #e74c3c;
+        }
+
+        .insight-card.opportunity {
+            background: linear-gradient(135deg, #a8e6cf, #74b9ff);
+            border-left: 4px solid #3498db;
+        }
+
+        .insight-icon {
+            font-size: 1.8em;
+            flex-shrink: 0;
+        }
+
+        .insight-content h4 {
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+            font-weight: 600;
+        }
+
+        .insight-content p {
+            color: #555;
+            font-size: 0.95em;
+            line-height: 1.4;
+            margin: 0;
+        }
+        
+        .summary-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .summary-card h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .summary-card .score {
+            font-size: 2em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .summary-card .label {
+            font-size: 0.8em;
+            color: #666;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 60px;
+            display: none;
+        }
+        
+        .loading.active {
+            display: block;
+        }
+        
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #3498db;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 30px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .loading h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        
+        .loading p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        /* Analysis Loading Overlay */
+        #analysisLoading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(44, 62, 80, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .analysis-loading-content {
+            background: white;
+            padding: 50px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .analysis-spinner {
+            border: 6px solid #f3f3f3;
+            border-top: 6px solid #3498db;
+            border-radius: 50%;
+            width: 80px;
+            height: 80px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 30px;
+        }
+
+        .analysis-loading-content h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+            font-weight: 600;
+        }
+
+        .analysis-loading-content p {
+            color: #666;
+            font-size: 1.2em;
+            margin-bottom: 40px;
+        }
+
+        .analysis-progress {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .progress-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            padding: 20px;
+            border-radius: 10px;
+            background: #f8f9fa;
+            opacity: 0.5;
+            transition: all 0.5s ease;
+        }
+
+        .progress-step.active {
+            opacity: 1;
+            background: linear-gradient(135deg, #e8f5e8, #d4edda);
+            border: 2px solid #27ae60;
+        }
+
+        .step-icon {
+            font-size: 1.8em;
+            margin-bottom: 5px;
+        }
+
+        .progress-step span {
+            font-size: 0.9em;
+            font-weight: 600;
+            color: #2c3e50;
+            text-align: center;
+        }
+
+        /* Report Separator */
+        .report-separator {
+            margin: 60px 0 40px 0;
+            padding: 0 60px;
+        }
+
+        .separator-content {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .separator-line {
+            flex: 1;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #3498db, transparent);
+            border-radius: 2px;
+        }
+
+        .separator-text {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: white;
+            padding: 15px 25px;
+            border-radius: 25px;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.2);
+            border: 2px solid #3498db;
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 1.1em;
+        }
+
+        .separator-icon {
+            font-size: 1.3em;
+        }
+
+        @media (max-width: 768px) {
+            .analysis-progress {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .progress-step {
+                padding: 15px;
+            }
+            
+            .analysis-loading-content {
+                padding: 30px 20px;
+            }
+            
+            .report-separator {
+                padding: 0 20px;
+                margin: 40px 0 30px 0;
+            }
+            
+            .separator-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .separator-line {
+                width: 100%;
+                height: 2px;
+            }
+        }
+        
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+
+        .mini-spinner {
+            display: inline-block;
+        }
+
+        /* Executive Report Styles */
+        .executive-report {
+            background: white;
+            margin: 40px auto;
+            max-width: 1300px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+            overflow: hidden;
+            animation: slideIn 0.8s ease-out;
+            border: 1px solid #e0e0e0;
+        }
+
+        .report-header {
+            background: linear-gradient(135deg, #2c3e50, #34495e, #2c3e50);
+            color: white;
+            padding: 50px 60px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 50px;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .report-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            transform: translate(50px, -50px);
+        }
+
+        .report-title-section {
+            position: relative;
+            z-index: 2;
+        }
+
+        .report-title-section h1 {
+            font-size: 2.8em;
+            margin-bottom: 15px;
+            font-weight: 300;
+            letter-spacing: -1px;
+            line-height: 1.1;
+        }
+
+        .report-subtitle {
+            font-size: 1.3em;
+            opacity: 0.9;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .report-meta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .meta-item {
+            font-size: 0.95em;
+            opacity: 0.85;
+            padding: 8px 0;
+            border-left: 3px solid rgba(255,255,255,0.3);
+            padding-left: 15px;
+        }
+
+        .report-score-section {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .overall-readiness-score {
+            margin-bottom: 25px;
+            background: rgba(255,255,255,0.1);
+            padding: 25px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .score-number {
+            font-size: 4.5em;
+            font-weight: 700;
+            margin-bottom: 8px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .score-label {
+            font-size: 1.2em;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .risk-badge {
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1.1em;
+            color: white;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .report-content {
+            padding: 50px 60px;
+        }
+
+        .report-content h2 {
+            color: #2c3e50;
+            font-size: 2em;
+            margin-bottom: 30px;
+            border-bottom: 4px solid #3498db;
+            padding-bottom: 15px;
+            font-weight: 600;
+            position: relative;
+            text-align: center;
+        }
+
+        .report-content h2::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: #e74c3c;
+            border-radius: 2px;
+        }
+
+        .executive-summary-section {
+            margin-bottom: 50px;
+            text-align: center;
+        }
+
+        .summary-text {
+            font-size: 1.2em;
+            line-height: 1.7;
+            color: #444;
+            margin-bottom: 35px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 300;
+        }
+
+        .email-notification {
+            background: linear-gradient(135deg, #e8f5e8, #d4edda);
+            border: 2px solid #27ae60;
+            border-radius: 15px;
+            padding: 25px 30px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            max-width: 700px;
+            margin: 0 auto;
+            box-shadow: 0 4px 15px rgba(39, 174, 96, 0.1);
+        }
+
+        .notification-icon {
+            font-size: 2.2em;
+            flex-shrink: 0;
+        }
+
+        .notification-text {
+            color: #155724;
+            font-size: 1em;
+            font-weight: 500;
+        }
+
+        .dimensions-overview {
+            margin-bottom: 50px;
+        }
+
+        .dimensions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin-top: 35px;
+        }
+
+        .dimension-card {
+            border-radius: 15px;
+            padding: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .dimension-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .dimension-card.critical {
+            background: linear-gradient(135deg, #fff5f5, #ffeaa7, #fab1a0);
+            border-left: 5px solid #e74c3c;
+        }
+
+        .dimension-card.needs-work {
+            background: linear-gradient(135deg, #fffbf0, #ffeaa7, #fdcb6e);
+            border-left: 5px solid #f39c12;
+        }
+
+        .dimension-card.developing {
+            background: linear-gradient(135deg, #f0f8ff, #a8e6cf, #74b9ff);
+            border-left: 5px solid #3498db;
+        }
+
+        .dimension-card.good {
+            background: linear-gradient(135deg, #f0fff4, #d5f4e6, #81ecec);
+            border-left: 5px solid #27ae60;
+        }
+
+        .dimension-header {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            flex: 1;
+        }
+
+        .dimension-icon-large {
+            font-size: 2.5em;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+        }
+
+        .dimension-info h3 {
+            margin: 0 0 8px 0;
+            color: #2c3e50;
+            font-size: 1.2em;
+            font-weight: 600;
+        }
+
+        .dimension-info p {
+            margin: 0;
+            color: #666;
+            font-size: 0.95em;
+            line-height: 1.4;
+        }
+
+        .dimension-score {
+            text-align: center;
+            background: rgba(255,255,255,0.7);
+            padding: 15px;
+            border-radius: 12px;
+            min-width: 80px;
+        }
+
+        .score-value {
+            font-size: 2.2em;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .score-status {
+            font-size: 0.75em;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .critical-actions-section {
+            margin-bottom: 50px;
+        }
+
+        .actions-list {
+            margin-top: 35px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .action-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 20px;
+            padding: 20px 25px;
+            background: linear-gradient(135deg, #f8f9fa, #ffffff);
+            border-radius: 12px;
+            border-left: 5px solid #3498db;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .action-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 20px rgba(52, 152, 219, 0.1);
+        }
+
+        .action-number {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+            font-size: 1.1em;
+            box-shadow: 0 2px 8px rgba(52, 152, 219, 0.3);
+        }
+
+        .action-text {
+            color: #2c3e50;
+            font-weight: 500;
+            font-size: 1.05em;
+            line-height: 1.5;
+        }
+
+        .strategic-priorities-section {
+            margin-bottom: 50px;
+        }
+
+        .priorities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 35px;
+        }
+
+        .priority-card {
+            background: linear-gradient(135deg, #667eea, #764ba2, #667eea);
+            color: white;
+            padding: 30px 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .priority-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+
+        .priority-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .priority-card:hover::before {
+            transform: translateX(100%);
+        }
+
+        .priority-content {
+            font-weight: 500;
+            line-height: 1.5;
+            font-size: 1.05em;
+            position: relative;
+            z-index: 2;
+        }
+
+        .next-steps-section {
+            margin-bottom: 50px;
+        }
+
+        .next-steps-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 35px;
+        }
+
+        .step-card {
+            padding: 30px;
+            border-radius: 15px;
+            border-left: 6px solid;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .step-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+
+        .step-card.immediate {
+            background: linear-gradient(135deg, #fff5f5, #ffffff);
+            border-left-color: #e74c3c;
+        }
+
+        .step-card.short-term {
+            background: linear-gradient(135deg, #fffbf0, #ffffff);
+            border-left-color: #f39c12;
+        }
+
+        .step-card.long-term {
+            background: linear-gradient(135deg, #f0fff4, #ffffff);
+            border-left-color: #27ae60;
+        }
+
+        .step-card h3 {
+            margin: 0 0 20px 0;
+            color: #2c3e50;
+            font-size: 1.3em;
+            font-weight: 600;
+            text-align: center;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .step-card ul {
+            margin: 0;
+            padding-left: 0;
+            list-style: none;
+        }
+
+        .step-card li {
+            margin-bottom: 12px;
+            color: #555;
+            padding-left: 25px;
+            position: relative;
+            line-height: 1.5;
+        }
+
+        .step-card li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #27ae60;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .contact-section {
+            margin-bottom: 50px;
+        }
+
+        .contact-content {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef, #f8f9fa);
+            padding: 40px;
+            border-radius: 20px;
+            margin-top: 35px;
+            text-align: center;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+        }
+
+        .support-offer h3 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            font-weight: 600;
+        }
+
+        .support-offer p {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+            line-height: 1.6;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .contact-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .contact-option {
+            padding: 20px;
+            background: white;
+            border-radius: 12px;
+            border-left: 5px solid #3498db;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .contact-option:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(52, 152, 219, 0.1);
+        }
+
+        .report-actions {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            padding: 40px;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            padding: 15px 35px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .action-btn.primary {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+        }
+
+        .action-btn.primary:hover {
+            background: linear-gradient(135deg, #2980b9, #1f5f8b);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+        }
+
+        .action-btn.secondary {
+            background: linear-gradient(135deg, #27ae60, #229954);
+            color: white;
+        }
+
+        .action-btn.secondary:hover {
+            background: linear-gradient(135deg, #229954, #1e7e34);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(39, 174, 96, 0.4);
+        }
+
+        .action-btn.tertiary {
+            background: white;
+            color: #2c3e50;
+            border: 2px solid white;
+        }
+
+        .action-btn.tertiary:hover {
+            background: transparent;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 255, 255, 0.3);
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            max-width: 800px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.3s ease-out;
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            padding: 25px 30px;
+            border-radius: 15px 15px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            font-size: 1.5em;
+            font-weight: 600;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2em;
+            cursor: pointer;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        .modal-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px 5px;
+        }
+
+        .modal-btn.primary {
+            background: #3498db;
+            color: white;
+        }
+
+        .modal-btn.primary:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        /* Consultation Form Styles */
+        .consultation-form h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .consultation-form p {
+            color: #666;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .consultation-form .form-group {
+            margin-bottom: 20px;
+        }
+
+        .consultation-form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .consultation-form select,
+        .consultation-form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s ease;
+        }
+
+        .consultation-form select:focus,
+        .consultation-form textarea:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+        .consultation-form textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .consultation-benefits {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .consultation-benefits h4 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .consultation-benefits ul {
+            margin: 0;
+            padding-left: 0;
+            list-style: none;
+        }
+
+        .consultation-benefits li {
+            margin-bottom: 8px;
+            color: #555;
+        }
+
+        /* Download Options Styles */
+        .download-options h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .download-options p {
+            color: #666;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .download-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .download-option {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .download-option:hover {
+            background: #e9ecef;
+            border-color: #3498db;
+            transform: translateY(-2px);
+        }
+
+        .download-icon {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .download-option h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .download-option p {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .download-size {
+            color: #3498db;
+            font-size: 0.8em;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .download-note {
+            background: #e8f5e8;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #27ae60;
+        }
+
+        .download-note p {
+            margin: 0;
+            color: #155724;
+            font-size: 0.9em;
+        }
+
+        /* Share Options Styles */
+        .share-options h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .share-options p {
+            color: #666;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .share-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .share-option {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .share-option:hover {
+            background: #e9ecef;
+            border-color: #3498db;
+            transform: translateY(-2px);
+        }
+
+        .share-icon {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .share-option h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .share-option p {
+            color: #666;
+            font-size: 0.9em;
+            margin: 0;
+            text-align: center;
+        }
+
+        .share-form {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            border-top: 3px solid #3498db;
+        }
+
+        .share-form h4 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .share-form .form-group {
+            margin-bottom: 15px;
+        }
+
+        .share-form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .share-form input,
+        .share-form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s ease;
+        }
+
+        .share-form input:focus,
+        .share-form textarea:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+        /* Success Message Styles */
+        .success-message {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .success-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+
+        .success-message p {
+            color: #555;
+            font-size: 1.1em;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        /* Loading Message Styles */
+        .loading-message {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .loading-message .spinner {
+            margin: 0 auto 20px;
+        }
+
+        .loading-message p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        /* Animation Keyframes */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 1200px) {
+            .container {
+                max-width: 95%;
+            }
+            
+            .content {
+                padding: 40px;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .insights-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 1200px) {
+            .scorecard-header,
+            .scorecard-row {
+                grid-template-columns: 2fr 1fr 1fr 1fr;
+            }
+            
+            .benchmark-cell,
+            .gap-cell {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                border-radius: 15px;
+                max-width: calc(100% - 20px);
+            }
+            
+            .header {
+                padding: 30px 20px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .executive-dashboard {
+                padding: 25px;
+            }
+            
+            .scenario-card {
+                padding: 20px;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .chart-container {
+                padding: 20px;
+            }
+            
+            .radar-chart-wrapper {
+                width: 280px;
+                height: 280px;
+            }
+            
+            .risk-matrix {
+                width: 280px;
+                height: 280px;
+            }
+            
+            .scorecard-container {
+                padding: 20px;
+                overflow-x: auto;
+            }
+            
+            .scorecard-header,
+            .scorecard-row {
+                grid-template-columns: 2fr 1fr 1fr;
+                min-width: 500px;
+            }
+            
+            .trend-cell,
+            .benchmark-cell,
+            .gap-cell {
+                display: none;
+            }
+            
+            .scorecard-summary {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .summary-recommendation {
+                padding: 15px;
+                font-size: 0.85em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .summary-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .scenario-title {
+                font-size: 1.4em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>AI Transformation Risk Simulator</h1>
+            <p>Complete assessment of your organization's AI readiness</p>
+            <div class="completion-indicator">
+                <div class="completion-bar">
+                    <div class="completion-fill" id="completionFill"></div>
+                </div>
+                <div class="completion-text" id="completionText">0 of 5 scenarios completed</div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="intro-section">
+                <h2>Executive AI Readiness Assessment</h2>
+                <p>
+                    Use the sliders below to indicate how your organization would typically respond to each scenario. 
+                    Your responses will be analyzed to identify risk patterns and provide personalized recommendations 
+                    for your AI transformation journey.
+                </p>
+            </div>
+
+            <!-- Scenario 1 -->
+            <div class="scenario-card">
+                <div class="scenario-number">
+                    <div class="scenario-icon">1</div>
+                    The AI Pilot Announcement
+                </div>
+                <h2 class="scenario-title">Organizational Response to AI Initiative</h2>
+                <div class="scenario-text">
+                    You announce a new AI pilot program to automate routine tasks in customer service. The goal is to reduce response times by 40% and improve accuracy. The pilot will affect 50+ employees and requires new workflows. How does your organization typically respond to this type of transformational announcement?
+                </div>
+                
+                <div class="slider-container">
+                    <input type="range" min="0" max="100" value="50" class="scenario-slider" id="slider1">
+                    <div class="slider-labels">
+                        <span>Strong Resistance<br><small>Rumors, fear, productivity drops</small></span>
+                        <span>Mixed Reactions<br><small>Some enthusiasm, some worry</small></span>
+                        <span>High Enthusiasm<br><small>Volunteers, proactive suggestions</small></span>
+                    </div>
+                </div>
+                
+                <div class="current-value">
+                    Organizational Response Level: <span class="value-indicator risk-medium" id="value1">50</span>
+                </div>
+            </div>
+
+            <!-- Scenario 2 -->
+            <div class="scenario-card">
+                <div class="scenario-number">
+                    <div class="scenario-icon">2</div>
+                    The Skills Gap Reality
+                </div>
+                <h2 class="scenario-title">Workforce Preparation for AI Integration</h2>
+                <div class="scenario-text">
+                    Analysis reveals that 40% of current job functions could be enhanced by AI tools within 18 months. This will require employees to learn new skills, work alongside AI systems, and adapt their daily workflows. Some roles will be eliminated, others transformed, and new positions created. How prepared is your workforce for this transition?
+                </div>
+                
+                <div class="slider-container">
+                    <input type="range" min="0" max="100" value="50" class="scenario-slider" id="slider2">
+                    <div class="slider-labels">
+                        <span>Not Prepared<br><small>Panic, fear of job loss</small></span>
+                        <span>Somewhat Ready<br><small>Mixed confidence levels</small></span>
+                        <span>Highly Prepared<br><small>Already experimenting with AI</small></span>
+                    </div>
+                </div>
+                
+                <div class="current-value">
+                    Workforce Readiness Level: <span class="value-indicator risk-medium" id="value2">50</span>
+                </div>
+            </div>
+
+            <!-- Scenario 3 -->
+            <div class="scenario-card">
+                <div class="scenario-number">
+                    <div class="scenario-icon">3</div>
+                    The Leadership Challenge
+                </div>
+                <h2 class="scenario-title">Strategic AI Implementation Capability</h2>
+                <div class="scenario-text">
+                    Your board of directors asks for a comprehensive AI strategy that delivers measurable ROI within 12 months. They want to see competitive advantage, cost savings, and revenue growth. The strategy must address technology, people, processes, and governance. How confident is your leadership team in developing and executing this strategic AI transformation?
+                </div>
+                
+                <div class="slider-container">
+                    <input type="range" min="0" max="100" value="50" class="scenario-slider" id="slider3">
+                    <div class="slider-labels">
+                        <span>Not Confident<br><small>Limited AI knowledge, hopes for best</small></span>
+                        <span>Moderately Confident<br><small>Some AI awareness, cautious approach</small></span>
+                        <span>Highly Confident<br><small>AI-savvy leadership, clear vision</small></span>
+                    </div>
+                </div>
+                
+                <div class="current-value">
+                    Leadership Confidence Level: <span class="value-indicator risk-medium" id="value3">50</span>
+                </div>
+            </div>
+
+            <!-- Scenario 4 -->
+            <div class="scenario-card">
+                <div class="scenario-number">
+                    <div class="scenario-icon">4</div>
+                    The Change Management Test
+                </div>
+                <h2 class="scenario-title">Organizational Change Capability Assessment</h2>
+                <div class="scenario-text">
+                    A major system upgrade failed last year, causing 3 months of productivity issues, employee frustration, and customer complaints. The project went over budget by 40% and delivered only 60% of promised benefits. Now you're planning AI implementation that will be even more complex and transformational. How does this past experience affect your confidence in managing the AI transformation?
+                </div>
+                
+                <div class="slider-container">
+                    <input type="range" min="0" max="100" value="50" class="scenario-slider" id="slider4">
+                    <div class="slider-labels">
+                        <span>Very Concerned<br><small>Expect similar problems, risk-averse</small></span>
+                        <span>Cautiously Optimistic<br><small>Learned lessons, improved processes</small></span>
+                        <span>Highly Confident<br><small>Failure was valuable learning experience</small></span>
+                    </div>
+                </div>
+                
+                <div class="current-value">
+                    Change Management Confidence: <span class="value-indicator risk-medium" id="value4">50</span>
+                </div>
+            </div>
+
+            <!-- Scenario 5 -->
+            <div class="scenario-card">
+                <div class="scenario-number">
+                    <div class="scenario-icon">5</div>
+                    The Competitive Pressure
+                </div>
+                <h2 class="scenario-title">Strategic Response to Market Disruption</h2>
+                <div class="scenario-text">
+                    Your main competitor announces they're using AI to reduce operational costs by 25%, improve customer satisfaction scores by 40%, and launch new AI-powered products. Industry analysts are calling it a game-changer that will force all players to adapt or lose market share. Media coverage is extensive and customers are asking about your AI capabilities. What's your immediate strategic response?
+                </div>
+                
+                <div class="slider-container">
+                    <input type="range" min="0" max="100" value="50" class="scenario-slider" id="slider5">
+                    <div class="slider-labels">
+                        <span>Panic Mode<br><small>Rush to copy without planning</small></span>
+                        <span>Measured Response<br><small>Accelerate existing plans</small></span>
+                        <span>Strategic Confidence<br><small>Already ahead or on par</small></span>
+                    </div>
+                </div>
+                
+                <div class="current-value">
+                    Strategic Response Level: <span class="value-indicator risk-medium" id="value5">50</span>
+                </div>
+            </div>
+
+            <!-- Executive Dashboard -->
+            <div class="executive-dashboard" id="executiveDashboard">
+                <h2 style="color: #2c3e50; margin-bottom: 30px; text-align: center; font-size: 1.8em;">AI Readiness Executive Dashboard</h2>
+                
+                <div class="dashboard-grid">
+                    <!-- Radar Chart -->
+                    <div class="chart-container">
+                        <h3>AI Transformation Readiness Profile</h3>
+                        <div class="radar-chart-wrapper">
+                            <canvas id="radarChart" width="400" height="400"></canvas>
+                        </div>
+                        <div class="chart-legend">
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: #3498db;"></div>
+                                <span>Current State</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: #27ae60;"></div>
+                                <span>Target State</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Risk Matrix -->
+                    <div class="chart-container">
+                        <h3>Risk-Impact Matrix</h3>
+                        <div class="risk-matrix" id="riskMatrix">
+                            <div class="matrix-labels">
+                                <div class="y-label">Impact on Success</div>
+                                <div class="x-label">Likelihood of Risk</div>
+                            </div>
+                            <div class="matrix-grid">
+                                <div class="matrix-quadrant high-impact low-risk">
+                                    <span class="quadrant-label">Monitor</span>
+                                </div>
+                                <div class="matrix-quadrant high-impact high-risk">
+                                    <span class="quadrant-label">Critical</span>
+                                </div>
+                                <div class="matrix-quadrant low-impact low-risk">
+                                    <span class="quadrant-label">Accept</span>
+                                </div>
+                                <div class="matrix-quadrant low-impact high-risk">
+                                    <span class="quadrant-label">Mitigate</span>
+                                </div>
+                                <!-- Risk points will be added dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Executive Scorecard Table -->
+                <div class="scorecard-container">
+                    <h3>AI Readiness Scorecard</h3>
+                    <div class="scorecard-table">
+                        <div class="scorecard-header">
+                            <div class="header-cell dimension">Capability Dimension</div>
+                            <div class="header-cell score">Current Score</div>
+                            <div class="header-cell status">Status</div>
+                            <div class="header-cell trend">Trend</div>
+                            <div class="header-cell benchmark">Industry Benchmark</div>
+                            <div class="header-cell gap">Gap Analysis</div>
+                        </div>
+                        
+                        <div class="scorecard-row" id="row1">
+                            <div class="cell dimension-cell">
+                                <div class="dimension-icon">🔄</div>
+                                <div class="dimension-info">
+                                    <div class="dimension-title">Change Response</div>
+                                    <div class="dimension-subtitle">Organizational Readiness</div>
+                                </div>
+                            </div>
+                            <div class="cell score-cell">
+                                <div class="score-display risk-medium" id="tableScore1">50</div>
+                                <div class="score-bar">
+                                    <div class="score-fill risk-medium" id="scoreFill1" style="width: 50%;"></div>
+                                </div>
+                            </div>
+                            <div class="cell status-cell">
+                                <div class="status-badge risk-medium" id="status1">Developing</div>
+                            </div>
+                            <div class="cell trend-cell">
+                                <div class="trend-indicator-large" id="tableTrend1">→</div>
+                            </div>
+                            <div class="cell benchmark-cell">
+                                <div class="benchmark-score">75</div>
+                                <div class="benchmark-label">Industry Avg</div>
+                            </div>
+                            <div class="cell gap-cell">
+                                <div class="gap-indicator" id="gap1">-25</div>
+                                <div class="gap-label">Below Target</div>
+                            </div>
+                        </div>
+
+                        <div class="scorecard-row" id="row2">
+                            <div class="cell dimension-cell">
+                                <div class="dimension-icon">🎓</div>
+                                <div class="dimension-info">
+                                    <div class="dimension-title">Skills Readiness</div>
+                                    <div class="dimension-subtitle">Workforce Preparation</div>
+                                </div>
+                            </div>
+                            <div class="cell score-cell">
+                                <div class="score-display risk-medium" id="tableScore2">50</div>
+                                <div class="score-bar">
+                                    <div class="score-fill risk-medium" id="scoreFill2" style="width: 50%;"></div>
+                                </div>
+                            </div>
+                            <div class="cell status-cell">
+                                <div class="status-badge risk-medium" id="status2">Developing</div>
+                            </div>
+                            <div class="cell trend-cell">
+                                <div class="trend-indicator-large" id="tableTrend2">→</div>
+                            </div>
+                            <div class="cell benchmark-cell">
+                                <div class="benchmark-score">70</div>
+                                <div class="benchmark-label">Industry Avg</div>
+                            </div>
+                            <div class="cell gap-cell">
+                                <div class="gap-indicator" id="gap2">-20</div>
+                                <div class="gap-label">Below Target</div>
+                            </div>
+                        </div>
+
+                        <div class="scorecard-row" id="row3">
+                            <div class="cell dimension-cell">
+                                <div class="dimension-icon">👑</div>
+                                <div class="dimension-info">
+                                    <div class="dimension-title">Leadership</div>
+                                    <div class="dimension-subtitle">Strategic Capability</div>
+                                </div>
+                            </div>
+                            <div class="cell score-cell">
+                                <div class="score-display risk-medium" id="tableScore3">50</div>
+                                <div class="score-bar">
+                                    <div class="score-fill risk-medium" id="scoreFill3" style="width: 50%;"></div>
+                                </div>
+                            </div>
+                            <div class="cell status-cell">
+                                <div class="status-badge risk-medium" id="status3">Developing</div>
+                            </div>
+                            <div class="cell trend-cell">
+                                <div class="trend-indicator-large" id="tableTrend3">→</div>
+                            </div>
+                            <div class="cell benchmark-cell">
+                                <div class="benchmark-score">80</div>
+                                <div class="benchmark-label">Industry Avg</div>
+                            </div>
+                            <div class="cell gap-cell">
+                                <div class="gap-indicator" id="gap3">-30</div>
+                                <div class="gap-label">Below Target</div>
+                            </div>
+                        </div>
+
+                        <div class="scorecard-row" id="row4">
+                            <div class="cell dimension-cell">
+                                <div class="dimension-icon">⚙️</div>
+                                <div class="dimension-info">
+                                    <div class="dimension-title">Change Management</div>
+                                    <div class="dimension-subtitle">Process Maturity</div>
+                                </div>
+                            </div>
+                            <div class="cell score-cell">
+                                <div class="score-display risk-medium" id="tableScore4">50</div>
+                                <div class="score-bar">
+                                    <div class="score-fill risk-medium" id="scoreFill4" style="width: 50%;"></div>
+                                </div>
+                            </div>
+                            <div class="cell status-cell">
+                                <div class="status-badge risk-medium" id="status4">Developing</div>
+                            </div>
+                            <div class="cell trend-cell">
+                                <div class="trend-indicator-large" id="tableTrend4">→</div>
+                            </div>
+                            <div class="cell benchmark-cell">
+                                <div class="benchmark-score">72</div>
+                                <div class="benchmark-label">Industry Avg</div>
+                            </div>
+                            <div class="cell gap-cell">
+                                <div class="gap-indicator" id="gap4">-22</div>
+                                <div class="gap-label">Below Target</div>
+                            </div>
+                        </div>
+
+                        <div class="scorecard-row" id="row5">
+                            <div class="cell dimension-cell">
+                                <div class="dimension-icon">🎯</div>
+                                <div class="dimension-info">
+                                    <div class="dimension-title">Competitive Position</div>
+                                    <div class="dimension-subtitle">Market Response</div>
+                                </div>
+                            </div>
+                            <div class="cell score-cell">
+                                <div class="score-display risk-medium" id="tableScore5">50</div>
+                                <div class="score-bar">
+                                    <div class="score-fill risk-medium" id="scoreFill5" style="width: 50%;"></div>
+                                </div>
+                            </div>
+                            <div class="cell status-cell">
+                                <div class="status-badge risk-medium" id="status5">Developing</div>
+                            </div>
+                            <div class="cell trend-cell">
+                                <div class="trend-indicator-large" id="tableTrend5">→</div>
+                            </div>
+                            <div class="cell benchmark-cell">
+                                <div class="benchmark-score">68</div>
+                                <div class="benchmark-label">Industry Avg</div>
+                            </div>
+                            <div class="cell gap-cell">
+                                <div class="gap-indicator" id="gap5">-18</div>
+                                <div class="gap-label">Below Target</div>
+                            </div>
+                        </div>
+
+                        <!-- Summary Row -->
+                        <div class="scorecard-summary">
+                            <div class="summary-cell">
+                                <div class="summary-title">Overall AI Readiness</div>
+                            </div>
+                            <div class="summary-score">
+                                <div class="overall-score risk-medium" id="overallScore">50</div>
+                                <div class="overall-grade" id="overallGrade">C</div>
+                            </div>
+                            <div class="summary-status">
+                                <div class="status-badge risk-medium" id="overallStatus">Developing</div>
+                            </div>
+                            <div class="summary-recommendation" id="summaryRecommendation">
+                                Focus on leadership development and change management processes
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Key Insights Panel -->
+                <div class="insights-panel">
+                    <h3>Key Strategic Insights</h3>
+                    <div class="insights-grid" id="insightsGrid">
+                        <div class="insight-card strength">
+                            <div class="insight-icon">💪</div>
+                            <div class="insight-content">
+                                <h4>Top Strength</h4>
+                                <p id="topStrength">Analyzing responses...</p>
+                            </div>
+                        </div>
+                        <div class="insight-card risk">
+                            <div class="insight-icon">⚠️</div>
+                            <div class="insight-content">
+                                <h4>Critical Risk</h4>
+                                <p id="criticalRisk">Analyzing responses...</p>
+                            </div>
+                        </div>
+                        <div class="insight-card opportunity">
+                            <div class="insight-icon">🎯</div>
+                            <div class="insight-content">
+                                <h4>Quick Win</h4>
+                                <p id="quickWin">Analyzing responses...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Organization Information -->
+            <div class="organization-section">
+                <h2>Organization Profile</h2>
+                <p style="margin-bottom: 25px; color: #666;">Help us provide more targeted recommendations by sharing some basic information about your organization.</p>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="orgSize">Organization Size</label>
+                        <select id="orgSize" required>
+                            <option value="">Select organization size</option>
+                            <option value="50-200">50-200 employees</option>
+                            <option value="200-500">200-500 employees</option>
+                            <option value="500-1000">500-1,000 employees</option>
+                            <option value="1000-5000">1,000-5,000 employees</option>
+                            <option value="5000+">5,000+ employees</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="industry">Industry</label>
+                        <select id="industry" required>
+                            <option value="">Select your industry</option>
+                            <option value="Financial Services">Financial Services</option>
+                            <option value="Healthcare">Healthcare</option>
+                            <option value="Manufacturing">Manufacturing</option>
+                            <option value="Technology">Technology</option>
+                            <option value="Retail">Retail</option>
+                            <option value="Professional Services">Professional Services</option>
+                            <option value="Education">Education</option>
+                            <option value="Government">Government</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="role">Your Role</label>
+                        <select id="role" required>
+                            <option value="">Select your role</option>
+                            <option value="CEO">CEO</option>
+                            <option value="COO">COO</option>
+                            <option value="CTO">CTO</option>
+                            <option value="CHRO">CHRO</option>
+                            <option value="VP">Vice President</option>
+                            <option value="Director">Director</option>
+                            <option value="Manager">Manager</option>
+                            <option value="Consultant">Consultant</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="your.email@company.com" required>
+                    </div>
+                </div>
+
+                <!-- Enhanced Analysis Section -->
+                <div style="margin-top: 30px; padding: 25px; background: white; border-radius: 10px; border-left: 3px solid #27ae60;">
+                    <h3 style="color: #2c3e50; margin-bottom: 15px; display: flex; align-items: center;">
+                        <span style="background: #27ae60; color: white; border-radius: 50%; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; margin-right: 10px; font-size: 0.8em;">+</span>
+                        Enhanced Analysis (Optional)
+                    </h3>
+                    <p style="color: #666; margin-bottom: 20px; font-size: 0.95em;">
+                        Provide your company website or LinkedIn page for deeper AI-powered analysis of your organization's digital presence, culture, and strategic positioning.
+                    </p>
+                    
+                    <div class="form-group">
+                        <label for="companyUrl">Company Website or LinkedIn URL</label>
+                        <input type="url" id="companyUrl" placeholder="https://www.yourcompany.com or https://linkedin.com/company/yourcompany">
+                        <small style="color: #666; font-size: 0.85em; margin-top: 5px; display: block;">
+                            Our AI will analyze public information to provide more personalized recommendations
+                        </small>
+                    </div>
+                    
+                    <div class="url-analysis-preview" id="urlAnalysisPreview" style="display: none; margin-top: 15px; padding: 15px; background: #f8f9fa; border-radius: 8px; border-left: 3px solid #3498db;">
+                        <div id="urlAnalysisHeader" style="display: flex; align-items: center; margin-bottom: 10px;">
+                            <div class="mini-spinner" id="urlSpinner" style="width: 16px; height: 16px; border: 2px solid #f3f3f3; border-top: 2px solid #3498db; border-radius: 50%; animation: spin 1s linear infinite; margin-right: 10px;"></div>
+                            <span id="urlAnalysisStatus" style="color: #3498db; font-weight: 600; font-size: 0.9em;">Analyzing URL...</span>
+                        </div>
+                        <div id="urlAnalysisResult" style="font-size: 0.85em; color: #666;"></div>
+                    </div>
+                </div>
+
+                <!-- Additional Context Section -->
+                <div style="margin-top: 25px; padding: 25px; background: white; border-radius: 10px; border-left: 3px solid #f39c12;">
+                    <h3 style="color: #2c3e50; margin-bottom: 15px; display: flex; align-items: center;">
+                        <span style="background: #f39c12; color: white; border-radius: 50%; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; margin-right: 10px; font-size: 0.8em;">?</span>
+                        Additional Context (Optional)
+                    </h3>
+                    
+                    <div class="form-group">
+                        <label for="additionalContext">Specific Challenges or Goals</label>
+                        <textarea id="additionalContext" rows="3" placeholder="e.g., We're planning a digital transformation, facing competitive pressure from fintech startups, need to improve customer experience..." style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 1em; resize: vertical; font-family: inherit;"></textarea>
+                        <small style="color: #666; font-size: 0.85em; margin-top: 5px; display: block;">
+                            Share any specific context that will help us provide more targeted recommendations
+                        </small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analysis Section -->
+            <div class="analyze-section">
+                <h2>Ready for Your AI Risk Analysis?</h2>
+                <p>Our AI will analyze your responses to identify risk patterns and provide personalized recommendations for your transformation journey.</p>
+                <button class="analyze-btn" id="analyzeBtn" disabled>Analyze My AI Readiness</button>
+            </div>
+
+            <!-- Loading Screen -->
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <h3>AI is analyzing your responses...</h3>
+                <p>Identifying risk patterns and generating personalized recommendations</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const responses = {};
+        let completedScenarios = 0;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            setupSliders();
+            setupFormValidation();
+            updateAnalyzeButton();
+            
+            // Initialize visualizations
+            setTimeout(() => {
+                updateRadarChart();
+                updateRiskMatrix();
+                updateInsights();
+            }, 100);
+        });
+
+        function setupSliders() {
+            for (let i = 1; i <= 5; i++) {
+                const slider = document.getElementById(`slider${i}`);
+                if (slider) {
+                    slider.addEventListener('input', function() {
+                        const value = parseInt(this.value);
+                        responses[`scenario${i}`] = value;
+                        updateValueDisplay(i, value);
+                        updateSummaryCard(i, value);
+                        updateCompletion();
+                        updateAnalyzeButton();
+                    });
+                    
+                    // Initialize
+                    responses[`scenario${i}`] = 50;
+                    updateValueDisplay(i, 50);
+                    updateSummaryCard(i, 50);
+                }
+            }
+        }
+
+        function setupFormValidation() {
+            const formFields = ['orgSize', 'industry', 'role', 'email'];
+            formFields.forEach(fieldId => {
+                const field = document.getElementById(fieldId);
+                if (field) {
+                    field.addEventListener('change', updateAnalyzeButton);
+                    field.addEventListener('input', updateAnalyzeButton);
+                }
+            });
+
+            // Setup URL analysis
+            const companyUrlField = document.getElementById('companyUrl');
+            if (companyUrlField) {
+                let urlTimeout;
+                companyUrlField.addEventListener('input', function() {
+                    clearTimeout(urlTimeout);
+                    const url = this.value.trim();
+                    
+                    if (url && isValidUrl(url)) {
+                        // Instant analysis - no debounce delay
+                        analyzeCompanyUrl(url);
+                    } else {
+                        hideUrlAnalysis();
+                    }
+                });
+            }
+        }
+
+        function isValidUrl(string) {
+            try {
+                new URL(string);
+                return true;
+            } catch (_) {
+                return false;
+            }
+        }
+
+        function analyzeCompanyUrl(url) {
+            const preview = document.getElementById('urlAnalysisPreview');
+            const result = document.getElementById('urlAnalysisResult');
+            const spinner = document.getElementById('urlSpinner');
+            const status = document.getElementById('urlAnalysisStatus');
+            
+            preview.style.display = 'block';
+            
+            // Show loading state briefly
+            spinner.style.display = 'block';
+            status.textContent = 'Analyzing URL...';
+            result.innerHTML = '';
+            
+            // Instant analysis - no delays
+            const domain = new URL(url).hostname.replace('www.', '');
+            const analysisResults = generateUrlAnalysis(domain, url);
+            
+            // Update to completed state
+            spinner.style.display = 'none';
+            status.innerHTML = '✅ <strong>Analysis Complete</strong>';
+            status.style.color = '#27ae60';
+            result.innerHTML = analysisResults;
+        }
+
+        function generateUrlAnalysis(domain, url) {
+            const insights = [];
+            const lowerUrl = url.toLowerCase();
+            const lowerDomain = domain.toLowerCase();
+            
+            // Platform detection
+            if (lowerUrl.includes('linkedin.com/company')) {
+                insights.push('🔗 <strong>LinkedIn Company Page</strong> - Employee count, growth trends, and industry positioning analysis');
+                insights.push('📊 Professional network data available for workforce insights');
+            } else if (lowerUrl.includes('linkedin.com/in')) {
+                insights.push('👤 <strong>LinkedIn Profile</strong> - Please use company page URL for organizational analysis');
+            } else {
+                insights.push('🌐 <strong>Company Website Detected</strong> - Digital maturity and online presence analysis');
+                insights.push('💻 Technology stack and web architecture assessment included');
+            }
+            
+            // Specific company detection
+            if (lowerDomain.includes('engen')) {
+                insights.push('⛽ <strong>Engen (Energy/Petroleum)</strong> - South African energy sector leader detected');
+                insights.push('🔄 <strong>Transformation Focus</strong> - URL indicates active transformation initiatives');
+                insights.push('🌍 <strong>Regional Market Leader</strong> - Multi-country operations and regulatory complexity');
+            }
+            
+            // Industry detection (comprehensive)
+            if (lowerDomain.includes('bank') || lowerDomain.includes('financial') || lowerDomain.includes('credit') || lowerDomain.includes('invest')) {
+                insights.push('🏦 <strong>Financial Services</strong> - Regulatory compliance and risk management focus');
+            } else if (lowerDomain.includes('health') || lowerDomain.includes('medical') || lowerDomain.includes('hospital') || lowerDomain.includes('clinic')) {
+                insights.push('🏥 <strong>Healthcare</strong> - Patient safety and compliance considerations');
+            } else if (lowerDomain.includes('tech') || lowerDomain.includes('software') || lowerDomain.includes('ai') || lowerDomain.includes('data')) {
+                insights.push('💻 <strong>Technology Sector</strong> - Innovation velocity and agility emphasis');
+            } else if (lowerDomain.includes('retail') || lowerDomain.includes('shop') || lowerDomain.includes('store')) {
+                insights.push('🛍️ <strong>Retail</strong> - Customer experience and operational efficiency focus');
+            } else if (lowerDomain.includes('energy') || lowerDomain.includes('oil') || lowerDomain.includes('gas') || lowerDomain.includes('petroleum')) {
+                insights.push('⚡ <strong>Energy Sector</strong> - Operational safety and environmental compliance');
+            } else if (lowerDomain.includes('manufact') || lowerDomain.includes('industrial') || lowerDomain.includes('factory')) {
+                insights.push('🏭 <strong>Manufacturing</strong> - Process optimization and safety protocols');
+            } else if (lowerDomain.includes('edu') || lowerDomain.includes('university') || lowerDomain.includes('school')) {
+                insights.push('🎓 <strong>Education</strong> - Learning culture and knowledge management');
+            } else if (lowerDomain.includes('gov') || lowerDomain.includes('government')) {
+                insights.push('🏛️ <strong>Government</strong> - Public sector compliance and stakeholder management');
+            }
+            
+            // Geographic indicators
+            if (lowerDomain.includes('.co.za') || lowerUrl.includes('south-africa') || lowerUrl.includes('africa')) {
+                insights.push('🌍 <strong>African Market</strong> - Regional business context and regulatory environment');
+            } else if (lowerDomain.includes('.co.uk') || lowerDomain.includes('.uk')) {
+                insights.push('🇬🇧 <strong>UK Market</strong> - British regulatory and business environment');
+            } else if (lowerDomain.includes('.com.au') || lowerDomain.includes('.au')) {
+                insights.push('🇦🇺 <strong>Australian Market</strong> - APAC regional considerations');
+            }
+            
+            // Transformation indicators
+            if (lowerUrl.includes('transformation') || lowerUrl.includes('digital') || lowerUrl.includes('innovation')) {
+                insights.push('🚀 <strong>Active Transformation</strong> - Organization already engaged in change initiatives');
+            }
+            
+            // Company scale indicators
+            if (lowerDomain.includes('corp') || lowerDomain.includes('group') || lowerDomain.includes('global') || lowerDomain.includes('international')) {
+                insights.push('🌐 <strong>Enterprise Scale</strong> - Large organization complexity factors');
+            }
+            
+            // Technology maturity indicators
+            if (lowerUrl.includes('cloud') || lowerUrl.includes('saas') || lowerUrl.includes('platform') || lowerUrl.includes('api')) {
+                insights.push('☁️ <strong>Technology Forward</strong> - Advanced digital adoption patterns');
+            }
+            
+            // Sustainability/ESG indicators
+            if (lowerUrl.includes('sustainability') || lowerUrl.includes('esg') || lowerUrl.includes('environment') || lowerUrl.includes('cares')) {
+                insights.push('🌱 <strong>ESG Focus</strong> - Environmental and social responsibility initiatives');
+            }
+            
+            insights.push('🎯 <strong>Enhanced Recommendations</strong> - Tailored insights based on industry, geography, and digital maturity');
+            
+            return insights.map(insight => `<div style="margin: 6px 0; padding: 4px 0; font-size: 0.9em; line-height: 1.3;">${insight}</div>`).join('');
+        }
+
+        function hideUrlAnalysis() {
+            const preview = document.getElementById('urlAnalysisPreview');
+            const spinner = document.getElementById('urlSpinner');
+            const status = document.getElementById('urlAnalysisStatus');
+            
+            preview.style.display = 'none';
+            
+            // Reset to initial state
+            spinner.style.display = 'block';
+            status.textContent = 'Analyzing URL...';
+            status.style.color = '#3498db';
+        }
+
+        function updateValueDisplay(scenarioNum, value) {
+            const valueElement = document.getElementById(`value${scenarioNum}`);
+            if (valueElement) {
+                valueElement.textContent = value;
+                
+                // Update color
+                valueElement.className = 'value-indicator ';
+                if (value <= 30) {
+                    valueElement.className += 'risk-high';
+                } else if (value <= 70) {
+                    valueElement.className += 'risk-medium';
+                } else {
+                    valueElement.className += 'risk-low';
+                }
+            }
+        }
+
+        function updateSummaryCard(scenarioNum, value) {
+            // Update table scorecard
+            updateScorecardRow(scenarioNum, value);
+
+            // Update visualizations
+            updateRadarChart();
+            updateRiskMatrix();
+            updateInsights();
+            updateOverallScore();
+        }
+
+        function updateScorecardRow(scenarioNum, value) {
+            const scoreDisplay = document.getElementById(`tableScore${scenarioNum}`);
+            const scoreFill = document.getElementById(`scoreFill${scenarioNum}`);
+            const statusBadge = document.getElementById(`status${scenarioNum}`);
+            const trendIndicator = document.getElementById(`tableTrend${scenarioNum}`);
+            const gapIndicator = document.getElementById(`gap${scenarioNum}`);
+            
+            if (scoreDisplay) {
+                scoreDisplay.textContent = value;
+                
+                // Update colors and status
+                let riskClass, statusText, gapValue;
+                const benchmarks = [75, 70, 80, 72, 68]; // Industry benchmarks for each dimension
+                const benchmark = benchmarks[scenarioNum - 1];
+                gapValue = value - benchmark;
+                
+                if (value <= 30) {
+                    riskClass = 'risk-high';
+                    statusText = 'Critical';
+                } else if (value <= 50) {
+                    riskClass = 'risk-high';
+                    statusText = 'Needs Work';
+                } else if (value <= 70) {
+                    riskClass = 'risk-medium';
+                    statusText = 'Developing';
+                } else if (value <= 85) {
+                    riskClass = 'risk-low';
+                    statusText = 'Good';
+                } else {
+                    riskClass = 'risk-low';
+                    statusText = 'Excellent';
+                }
+                
+                // Update score display
+                scoreDisplay.className = `score-display ${riskClass}`;
+                scoreFill.className = `score-fill ${riskClass}`;
+                scoreFill.style.width = `${value}%`;
+                
+                // Update status badge
+                statusBadge.className = `status-badge ${riskClass}`;
+                statusBadge.textContent = statusText;
+                
+                // Update trend indicator
+                if (value > 70) {
+                    trendIndicator.textContent = '↗';
+                    trendIndicator.className = 'trend-indicator-large trend-up';
+                } else if (value < 40) {
+                    trendIndicator.textContent = '↘';
+                    trendIndicator.className = 'trend-indicator-large trend-down';
+                } else {
+                    trendIndicator.textContent = '→';
+                    trendIndicator.className = 'trend-indicator-large trend-stable';
+                }
+                
+                // Update gap analysis
+                gapIndicator.textContent = gapValue > 0 ? `+${gapValue}` : `${gapValue}`;
+                gapIndicator.className = `gap-indicator ${gapValue >= 0 ? 'positive' : 'negative'}`;
+                
+                const gapLabel = gapIndicator.nextElementSibling;
+                if (gapLabel) {
+                    gapLabel.textContent = gapValue >= 0 ? 'Above Target' : 'Below Target';
+                }
+            }
+        }
+
+        function updateOverallScore() {
+            const values = Object.values(responses);
+            const average = Math.round(values.reduce((a, b) => a + b, 0) / values.length);
+            
+            const overallScore = document.getElementById('overallScore');
+            const overallGrade = document.getElementById('overallGrade');
+            const overallStatus = document.getElementById('overallStatus');
+            const summaryRecommendation = document.getElementById('summaryRecommendation');
+            
+            if (overallScore) {
+                overallScore.textContent = average;
+                
+                let riskClass, grade, statusText, recommendation;
+                
+                if (average <= 30) {
+                    riskClass = 'risk-high';
+                    grade = 'F';
+                    statusText = 'Critical Risk';
+                    recommendation = 'Immediate intervention required across all dimensions';
+                } else if (average <= 50) {
+                    riskClass = 'risk-high';
+                    grade = 'D';
+                    statusText = 'High Risk';
+                    recommendation = 'Significant preparation needed before AI implementation';
+                } else if (average <= 70) {
+                    riskClass = 'risk-medium';
+                    grade = 'C';
+                    statusText = 'Developing';
+                    recommendation = 'Focus on leadership development and change management processes';
+                } else if (average <= 85) {
+                    riskClass = 'risk-low';
+                    grade = 'B';
+                    statusText = 'Good Progress';
+                    recommendation = 'Ready for selective AI pilots with strong support';
+                } else {
+                    riskClass = 'risk-low';
+                    grade = 'A';
+                    statusText = 'Excellent';
+                    recommendation = 'Ready for comprehensive AI transformation initiatives';
+                }
+                
+                overallScore.className = `overall-score ${riskClass}`;
+                overallGrade.textContent = grade;
+                overallStatus.className = `status-badge ${riskClass}`;
+                overallStatus.textContent = statusText;
+                summaryRecommendation.textContent = recommendation;
+            }
+        }
+
+        function updateTrendIndicator(scenarioNum, value) {
+            const trendElement = document.getElementById(`trend${scenarioNum}`);
+            if (trendElement) {
+                if (value > 70) {
+                    trendElement.textContent = '↗';
+                    trendElement.className = 'trend-indicator trend-up';
+                } else if (value < 40) {
+                    trendElement.textContent = '↘';
+                    trendElement.className = 'trend-indicator trend-down';
+                } else {
+                    trendElement.textContent = '→';
+                    trendElement.className = 'trend-indicator trend-stable';
+                }
+            }
+        }
+
+        function updateRadarChart() {
+            const canvas = document.getElementById('radarChart');
+            if (!canvas) return;
+            
+            const ctx = canvas.getContext('2d');
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            const radius = 150;
+
+            // Clear canvas
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Draw background circles
+            ctx.strokeStyle = '#e0e0e0';
+            ctx.lineWidth = 1;
+            for (let i = 1; i <= 5; i++) {
+                ctx.beginPath();
+                ctx.arc(centerX, centerY, (radius * i) / 5, 0, 2 * Math.PI);
+                ctx.stroke();
+            }
+
+            // Labels for each axis
+            const labels = [
+                'Change Response',
+                'Skills Readiness', 
+                'Leadership',
+                'Change Management',
+                'Competitive Position'
+            ];
+
+            const angles = [];
+            const currentValues = [];
+            const targetValues = [80, 85, 90, 85, 80]; // Target benchmarks
+
+            // Calculate angles and get current values
+            for (let i = 0; i < 5; i++) {
+                angles.push((i * 2 * Math.PI) / 5 - Math.PI / 2);
+                currentValues.push(responses[`scenario${i + 1}`] || 50);
+            }
+
+            // Draw axis lines and labels
+            ctx.strokeStyle = '#d0d0d0';
+            ctx.fillStyle = '#666';
+            ctx.font = '12px Arial';
+            ctx.textAlign = 'center';
+
+            for (let i = 0; i < 5; i++) {
+                const x = centerX + Math.cos(angles[i]) * radius;
+                const y = centerY + Math.sin(angles[i]) * radius;
+                
+                // Draw axis line
+                ctx.beginPath();
+                ctx.moveTo(centerX, centerY);
+                ctx.lineTo(x, y);
+                ctx.stroke();
+
+                // Draw label
+                const labelX = centerX + Math.cos(angles[i]) * (radius + 30);
+                const labelY = centerY + Math.sin(angles[i]) * (radius + 30);
+                ctx.fillText(labels[i], labelX, labelY);
+            }
+
+            // Draw target state (green)
+            ctx.strokeStyle = '#27ae60';
+            ctx.fillStyle = 'rgba(39, 174, 96, 0.1)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            for (let i = 0; i < 5; i++) {
+                const value = targetValues[i];
+                const x = centerX + Math.cos(angles[i]) * (radius * value / 100);
+                const y = centerY + Math.sin(angles[i]) * (radius * value / 100);
+                if (i === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            }
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Draw current state (blue)
+            ctx.strokeStyle = '#3498db';
+            ctx.fillStyle = 'rgba(52, 152, 219, 0.2)';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            for (let i = 0; i < 5; i++) {
+                const value = currentValues[i];
+                const x = centerX + Math.cos(angles[i]) * (radius * value / 100);
+                const y = centerY + Math.sin(angles[i]) * (radius * value / 100);
+                if (i === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            }
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Draw data points
+            ctx.fillStyle = '#3498db';
+            for (let i = 0; i < 5; i++) {
+                const value = currentValues[i];
+                const x = centerX + Math.cos(angles[i]) * (radius * value / 100);
+                const y = centerY + Math.sin(angles[i]) * (radius * value / 100);
+                ctx.beginPath();
+                ctx.arc(x, y, 4, 0, 2 * Math.PI);
+                ctx.fill();
+            }
+        }
+
+        function updateRiskMatrix() {
+            const matrix = document.getElementById('riskMatrix');
+            if (!matrix) return;
+
+            // Remove existing risk points
+            const existingPoints = matrix.querySelectorAll('.risk-point');
+            existingPoints.forEach(point => point.remove());
+
+            // Risk assessment based on current responses
+            const risks = [
+                {
+                    name: 'Change Resistance',
+                    likelihood: Math.max(0, 100 - responses.scenario1),
+                    impact: 80,
+                    type: responses.scenario1 < 40 ? 'critical' : responses.scenario1 < 60 ? 'high' : 'medium'
+                },
+                {
+                    name: 'Skills Gap',
+                    likelihood: Math.max(0, 100 - responses.scenario2),
+                    impact: 75,
+                    type: responses.scenario2 < 40 ? 'critical' : responses.scenario2 < 60 ? 'high' : 'medium'
+                },
+                {
+                    name: 'Leadership Gap',
+                    likelihood: Math.max(0, 100 - responses.scenario3),
+                    impact: 85,
+                    type: responses.scenario3 < 40 ? 'critical' : responses.scenario3 < 60 ? 'high' : 'medium'
+                },
+                {
+                    name: 'Process Failure',
+                    likelihood: Math.max(0, 100 - responses.scenario4),
+                    impact: 70,
+                    type: responses.scenario4 < 40 ? 'critical' : responses.scenario4 < 60 ? 'high' : 'medium'
+                },
+                {
+                    name: 'Competitive Lag',
+                    likelihood: Math.max(0, 100 - responses.scenario5),
+                    impact: 60,
+                    type: responses.scenario5 < 40 ? 'critical' : responses.scenario5 < 60 ? 'high' : 'medium'
+                }
+            ];
+
+            // Add risk points to matrix
+            risks.forEach(risk => {
+                const point = document.createElement('div');
+                point.className = `risk-point ${risk.type}`;
+                point.title = `${risk.name}: ${risk.likelihood}% likelihood, ${risk.impact}% impact`;
+                
+                // Position based on likelihood (x) and impact (y)
+                const x = (risk.likelihood / 100) * 100; // Convert to percentage
+                const y = 100 - (risk.impact / 100) * 100; // Invert Y axis
+                
+                point.style.left = `${x}%`;
+                point.style.top = `${y}%`;
+                point.style.transform = 'translate(-50%, -50%)';
+                
+                matrix.appendChild(point);
+            });
+        }
+
+        function updateInsights() {
+            const values = Object.values(responses);
+            const average = values.reduce((a, b) => a + b, 0) / values.length;
+            
+            // Find highest and lowest scores
+            const maxValue = Math.max(...values);
+            const minValue = Math.min(...values);
+            const maxIndex = values.indexOf(maxValue);
+            const minIndex = values.indexOf(minValue);
+            
+            const dimensions = [
+                'Change Response capability',
+                'Skills Readiness preparation', 
+                'Leadership strategic thinking',
+                'Change Management processes',
+                'Competitive market positioning'
+            ];
+
+            // Update insights
+            document.getElementById('topStrength').textContent = 
+                `${dimensions[maxIndex]} (${maxValue}/100) - leverage this strength to drive transformation success`;
+            
+            document.getElementById('criticalRisk').textContent = 
+                `${dimensions[minIndex]} (${minValue}/100) - requires immediate attention and investment`;
+            
+            // Quick win suggestion
+            let quickWin = '';
+            if (responses.scenario3 > 60 && responses.scenario1 < 60) {
+                quickWin = 'Strong leadership can drive better change communication and employee engagement';
+            } else if (responses.scenario5 > 70 && responses.scenario2 < 60) {
+                quickWin = 'Market awareness can motivate accelerated skills development programs';
+            } else if (responses.scenario1 > 60 && responses.scenario4 < 60) {
+                quickWin = 'Positive change response can be channeled into improved process management';
+            } else {
+                quickWin = 'Focus on building change management capabilities to support AI transformation';
+            }
+            
+            document.getElementById('quickWin').textContent = quickWin;
+        }
+
+        function updateCompletion() {
+            // Count scenarios that have been moved from default (50)
+            completedScenarios = 0;
+            for (let i = 1; i <= 5; i++) {
+                if (responses[`scenario${i}`] !== 50) {
+                    completedScenarios++;
+                }
+            }
+            
+            const completionFill = document.getElementById('completionFill');
+            const completionText = document.getElementById('completionText');
+            
+            const percentage = (completedScenarios / 5) * 100;
+            completionFill.style.width = percentage + '%';
+            completionText.textContent = `${completedScenarios} of 5 scenarios completed`;
+        }
+
+        function updateAnalyzeButton() {
+            const analyzeBtn = document.getElementById('analyzeBtn');
+            
+            // Check if all form fields are filled
+            const orgSize = document.getElementById('orgSize').value;
+            const industry = document.getElementById('industry').value;
+            const role = document.getElementById('role').value;
+            const email = document.getElementById('email').value;
+            
+            // Check if at least 3 scenarios have been adjusted
+            const adjustedScenarios = Object.values(responses).filter(value => value !== 50).length;
+            
+            const isFormComplete = orgSize && industry && role && email;
+            const isScenariosComplete = adjustedScenarios >= 3;
+            
+            analyzeBtn.disabled = !(isFormComplete && isScenariosComplete);
+            
+            if (analyzeBtn.disabled) {
+                if (!isScenariosComplete) {
+                    analyzeBtn.textContent = `Adjust ${3 - adjustedScenarios} more scenarios to continue`;
+                } else if (!isFormComplete) {
+                    analyzeBtn.textContent = 'Complete organization profile to continue';
+                }
+            } else {
+                analyzeBtn.textContent = 'Analyze My AI Readiness';
+            }
+        }
+
+        function analyzeResponses() {
+            // Show loading overlay without hiding content
+            showAnalysisLoading();
+            
+            // Collect all data
+            const analysisData = {
+                responses: responses,
+                organization: {
+                    size: document.getElementById('orgSize').value,
+                    industry: document.getElementById('industry').value,
+                    role: document.getElementById('role').value,
+                    email: document.getElementById('email').value,
+                    companyUrl: document.getElementById('companyUrl').value,
+                    additionalContext: document.getElementById('additionalContext').value
+                },
+                enhancedAnalysis: {
+                    hasCompanyUrl: !!document.getElementById('companyUrl').value,
+                    hasAdditionalContext: !!document.getElementById('additionalContext').value,
+                    urlAnalysisAvailable: document.getElementById('urlAnalysisPreview').style.display !== 'none'
+                },
+                timestamp: new Date().toISOString()
+            };
+            
+            // Simulate AI analysis
+            setTimeout(() => {
+                showExecutiveReport(analysisData);
+            }, 4000);
+        }
+
+        function showAnalysisLoading() {
+            // Create loading overlay that doesn't hide content
+            const loadingOverlay = document.createElement('div');
+            loadingOverlay.id = 'analysisLoading';
+            loadingOverlay.innerHTML = `
+                <div class="analysis-loading-content">
+                    <div class="analysis-spinner"></div>
+                    <h3>AI is analyzing your responses...</h3>
+                    <p>Generating personalized recommendations and risk assessment</p>
+                    <div class="analysis-progress">
+                        <div class="progress-step active">
+                            <div class="step-icon">🔍</div>
+                            <span>Analyzing Responses</span>
+                        </div>
+                        <div class="progress-step" id="step2">
+                            <div class="step-icon">📊</div>
+                            <span>Calculating Risk Patterns</span>
+                        </div>
+                        <div class="progress-step" id="step3">
+                            <div class="step-icon">🎯</div>
+                            <span>Generating Recommendations</span>
+                        </div>
+                        <div class="progress-step" id="step4">
+                            <div class="step-icon">📋</div>
+                            <span>Preparing Report</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(loadingOverlay);
+            
+            // Animate progress steps
+            setTimeout(() => document.getElementById('step2').classList.add('active'), 1000);
+            setTimeout(() => document.getElementById('step3').classList.add('active'), 2000);
+            setTimeout(() => document.getElementById('step4').classList.add('active'), 3000);
+        }
+
+        function showExecutiveReport(data) {
+            // Remove loading overlay
+            const loadingOverlay = document.getElementById('analysisLoading');
+            if (loadingOverlay) {
+                loadingOverlay.remove();
+            }
+            
+            // Check if report already exists and remove it
+            const existingReport = document.getElementById('executiveReport');
+            if (existingReport) {
+                existingReport.remove();
+            }
+            
+            // Create and show the executive report
+            const reportHtml = generateExecutiveReport(data);
+            
+            // Create report container
+            const reportContainer = document.createElement('div');
+            reportContainer.id = 'executiveReport';
+            reportContainer.innerHTML = reportHtml;
+            
+            // Add report after the main content (not replacing it)
+            document.querySelector('.container').appendChild(reportContainer);
+            
+            // Add a separator between input and report
+            const separator = document.createElement('div');
+            separator.className = 'report-separator';
+            separator.innerHTML = `
+                <div class="separator-content">
+                    <div class="separator-line"></div>
+                    <div class="separator-text">
+                        <span class="separator-icon">📊</span>
+                        <span>Your AI Readiness Analysis Results</span>
+                    </div>
+                    <div class="separator-line"></div>
+                </div>
+            `;
+            
+            // Insert separator before the report
+            document.querySelector('.container').insertBefore(separator, reportContainer);
+            
+            // Scroll to report with some offset to show the separator
+            separator.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            
+            // Update the analyze button to show it's complete
+            updateAnalyzeButton();
+            const analyzeBtn = document.getElementById('analyzeBtn');
+            analyzeBtn.textContent = 'Analysis Complete - View Results Below';
+            analyzeBtn.style.background = '#27ae60';
+            analyzeBtn.disabled = false;
+            
+            // Add option to re-analyze
+            analyzeBtn.onclick = function() {
+                separator.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            };
+        }
+
+        function generateExecutiveReport(data) {
+            const values = Object.values(data.responses);
+            const average = Math.round(values.reduce((a, b) => a + b, 0) / values.length);
+            const currentDate = new Date().toLocaleDateString('en-US', { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            });
+            
+            // Determine risk level and recommendations
+            let riskLevel, riskColor, executiveSummary, criticalActions, strategicPriorities;
+            
+            if (average <= 50) {
+                riskLevel = 'HIGH RISK';
+                riskColor = '#e74c3c';
+                executiveSummary = 'Your organization requires significant preparation before AI implementation. Current readiness levels indicate high risk of transformation failure without immediate intervention.';
+                criticalActions = [
+                    'Establish AI Transformation Steering Committee within 2 weeks',
+                    'Launch comprehensive change management program',
+                    'Begin immediate leadership AI literacy training',
+                    'Conduct detailed workforce skills assessment',
+                    'Develop 90-day readiness improvement plan'
+                ];
+                strategicPriorities = [
+                    'Leadership Development: Build AI strategy capabilities',
+                    'Change Management: Implement structured transformation processes',
+                    'Skills Development: Launch organization-wide upskilling program',
+                    'Culture Change: Address resistance and build AI acceptance'
+                ];
+            } else if (average <= 70) {
+                riskLevel = 'MEDIUM RISK';
+                riskColor = '#f39c12';
+                executiveSummary = 'Your organization has a solid foundation but requires targeted improvements before full AI implementation. Focus on addressing specific capability gaps.';
+                criticalActions = [
+                    'Strengthen change management processes and governance',
+                    'Accelerate workforce skill development programs',
+                    'Launch selective AI pilot programs with strong support',
+                    'Enhance leadership AI strategy development',
+                    'Build internal AI expertise and champions'
+                ];
+                strategicPriorities = [
+                    'Pilot Programs: Start with low-risk, high-visibility AI initiatives',
+                    'Capability Building: Focus on identified skill gaps',
+                    'Process Improvement: Enhance change management maturity',
+                    'Stakeholder Engagement: Build broader organizational buy-in'
+                ];
+            } else {
+                riskLevel = 'LOW RISK';
+                riskColor = '#27ae60';
+                executiveSummary = 'Your organization demonstrates strong AI readiness across multiple dimensions. You are well-positioned for successful AI transformation initiatives.';
+                criticalActions = [
+                    'Launch comprehensive AI transformation program',
+                    'Establish AI Centers of Excellence',
+                    'Implement advanced AI governance frameworks',
+                    'Scale successful pilots across the organization',
+                    'Develop competitive AI capabilities and innovation'
+                ];
+                strategicPriorities = [
+                    'Strategic Implementation: Execute comprehensive AI strategy',
+                    'Innovation Leadership: Develop competitive AI advantages',
+                    'Scaling Excellence: Expand successful initiatives',
+                    'Continuous Improvement: Optimize and measure ROI'
+                ];
+            }
+
+            return `
+                <div class="executive-report">
+                    <div class="report-header">
+                        <div class="report-title-section">
+                            <h1>AI Transformation Readiness Report</h1>
+                            <div class="report-subtitle">Executive Summary & Strategic Recommendations</div>
+                            <div class="report-meta">
+                                <div class="meta-item">
+                                    <strong>Organization:</strong> ${data.organization.industry} • ${data.organization.size}
+                                </div>
+                                <div class="meta-item">
+                                    <strong>Assessment Date:</strong> ${currentDate}
+                                </div>
+                                <div class="meta-item">
+                                    <strong>Prepared for:</strong> ${data.organization.role}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="report-score-section">
+                            <div class="overall-readiness-score">
+                                <div class="score-number" style="color: ${riskColor};">${average}</div>
+                                <div class="score-label">AI Readiness Score</div>
+                            </div>
+                            <div class="risk-assessment">
+                                <div class="risk-badge" style="background: ${riskColor};">${riskLevel}</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="report-content">
+                        <div class="executive-summary-section">
+                            <h2>Executive Summary</h2>
+                            <p class="summary-text">${executiveSummary}</p>
+                            
+                            <div class="email-notification">
+                                <div class="notification-icon">📧</div>
+                                <div class="notification-text">
+                                    <strong>Detailed Report Sent:</strong> A comprehensive 15-page analysis has been sent to 
+                                    <strong>${data.organization.email}</strong> for your records and team sharing.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="dimensions-overview">
+                            <h2>Capability Assessment Overview</h2>
+                            <div class="dimensions-grid">
+                                ${generateDimensionCards(data.responses)}
+                            </div>
+                        </div>
+
+                        <div class="critical-actions-section">
+                            <h2>Immediate Actions Required (Next 30 Days)</h2>
+                            <div class="actions-list">
+                                ${criticalActions.map((action, index) => `
+                                    <div class="action-item">
+                                        <div class="action-number">${index + 1}</div>
+                                        <div class="action-text">${action}</div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <div class="strategic-priorities-section">
+                            <h2>Strategic Priorities (Next 90 Days)</h2>
+                            <div class="priorities-grid">
+                                ${strategicPriorities.map(priority => `
+                                    <div class="priority-card">
+                                        <div class="priority-content">${priority}</div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <div class="next-steps-section">
+                            <h2>Recommended Next Steps</h2>
+                            <div class="next-steps-content">
+                                <div class="step-card immediate">
+                                    <h3>Immediate (This Week)</h3>
+                                    <ul>
+                                        <li>Schedule AI Transformation Planning Session</li>
+                                        <li>Identify Executive Sponsor and Steering Committee</li>
+                                        <li>Review detailed report with leadership team</li>
+                                    </ul>
+                                </div>
+                                <div class="step-card short-term">
+                                    <h3>Short-term (Next Month)</h3>
+                                    <ul>
+                                        <li>Conduct detailed organizational assessment</li>
+                                        <li>Develop 90-day improvement roadmap</li>
+                                        <li>Begin leadership development program</li>
+                                    </ul>
+                                </div>
+                                <div class="step-card long-term">
+                                    <h3>Long-term (Next Quarter)</h3>
+                                    <ul>
+                                        <li>Launch pilot AI initiatives</li>
+                                        <li>Implement change management framework</li>
+                                        <li>Measure progress and adjust strategy</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="contact-section">
+                            <h2>Expert Support Available</h2>
+                            <div class="contact-content">
+                                <div class="support-offer">
+                                    <h3>Avontade Change Management Institute</h3>
+                                    <p>Our experts are ready to help you implement these recommendations and accelerate your AI transformation journey.</p>
+                                    <div class="contact-options">
+                                        <div class="contact-option">
+                                            <strong>Free Consultation:</strong> 30-minute strategy session with our AI transformation experts
+                                        </div>
+                                        <div class="contact-option">
+                                            <strong>Pilot Program:</strong> Join our exclusive 4-week guided transformation program
+                                        </div>
+                                        <div class="contact-option">
+                                            <strong>Custom Solutions:</strong> Tailored change management support for your organization
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="report-actions">
+                        <button class="action-btn primary" onclick="scheduleConsultation()">
+                            Schedule Free Consultation
+                        </button>
+                        <button class="action-btn secondary" onclick="downloadReport()">
+                            Download PDF Report
+                        </button>
+                        <button class="action-btn tertiary" onclick="shareReport()">
+                            Share with Team
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function generateDimensionCards(responses) {
+            const dimensions = [
+                { name: 'Change Response', icon: '🔄', description: 'Organizational readiness for AI initiatives' },
+                { name: 'Skills Readiness', icon: '🎓', description: 'Workforce preparation for AI integration' },
+                { name: 'Leadership', icon: '👑', description: 'Strategic AI capability and vision' },
+                { name: 'Change Management', icon: '⚙️', description: 'Process maturity and governance' },
+                { name: 'Competitive Position', icon: '🎯', description: 'Market response and positioning' }
+            ];
+
+            return dimensions.map((dim, index) => {
+                const score = responses[`scenario${index + 1}`];
+                let statusClass, statusText;
+                
+                if (score <= 30) {
+                    statusClass = 'critical';
+                    statusText = 'Critical';
+                } else if (score <= 50) {
+                    statusClass = 'needs-work';
+                    statusText = 'Needs Work';
+                } else if (score <= 70) {
+                    statusClass = 'developing';
+                    statusText = 'Developing';
+                } else {
+                    statusClass = 'good';
+                    statusText = 'Good';
+                }
+
+                return `
+                    <div class="dimension-card ${statusClass}">
+                        <div class="dimension-header">
+                            <div class="dimension-icon-large">${dim.icon}</div>
+                            <div class="dimension-info">
+                                <h3>${dim.name}</h3>
+                                <p>${dim.description}</p>
+                            </div>
+                        </div>
+                        <div class="dimension-score">
+                            <div class="score-value">${score}</div>
+                            <div class="score-status">${statusText}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function scheduleConsultation() {
+            // Create consultation booking modal
+            const modal = createModal('Schedule Free Consultation', `
+                <div class="consultation-form">
+                    <h3>Book Your 30-Minute AI Transformation Strategy Session</h3>
+                    <p>Our experts will review your assessment results and provide customized recommendations.</p>
+                    
+                    <div class="form-group">
+                        <label>Preferred Date & Time</label>
+                        <select id="consultationTime">
+                            <option value="">Select preferred time slot</option>
+                            <option value="tomorrow-morning">Tomorrow Morning (9:00-12:00)</option>
+                            <option value="tomorrow-afternoon">Tomorrow Afternoon (13:00-17:00)</option>
+                            <option value="this-week">This Week (Flexible)</option>
+                            <option value="next-week">Next Week (Flexible)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Primary Focus Area</label>
+                        <select id="focusArea">
+                            <option value="">What would you like to discuss most?</option>
+                            <option value="leadership">Leadership AI Strategy Development</option>
+                            <option value="change-management">Change Management Process Improvement</option>
+                            <option value="skills">Workforce Skills Development</option>
+                            <option value="pilot">AI Pilot Program Planning</option>
+                            <option value="comprehensive">Comprehensive Transformation Roadmap</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Additional Notes (Optional)</label>
+                        <textarea id="consultationNotes" placeholder="Any specific challenges or questions you'd like to discuss..."></textarea>
+                    </div>
+                    
+                    <div class="consultation-benefits">
+                        <h4>What You'll Get:</h4>
+                        <ul>
+                            <li>✓ Detailed review of your assessment results</li>
+                            <li>✓ Industry-specific recommendations</li>
+                            <li>✓ Pilot program opportunity discussion</li>
+                            <li>✓ Resource and partnership recommendations</li>
+                            <li>✓ Next steps action plan</li>
+                        </ul>
+                    </div>
+                    
+                    <button class="modal-btn primary" onclick="confirmConsultation()">Book Consultation</button>
+                </div>
+            `);
+        }
+
+        function downloadReport() {
+            // Show download options modal
+            const modal = createModal('Download AI Readiness Report', `
+                <div class="download-options">
+                    <h3>Choose Your Download Format</h3>
+                    <p>Select the format that best suits your needs:</p>
+                    
+                    <div class="download-grid">
+                        <div class="download-option" onclick="downloadExecutiveSummary()">
+                            <div class="download-icon">📊</div>
+                            <h4>Executive Summary</h4>
+                            <p>2-page overview with key findings and recommendations</p>
+                            <span class="download-size">PDF • 2 pages</span>
+                        </div>
+                        
+                        <div class="download-option" onclick="downloadDetailedReport()">
+                            <div class="download-icon">📋</div>
+                            <h4>Detailed Analysis</h4>
+                            <p>Comprehensive 15-page report with full analysis and action plans</p>
+                            <span class="download-size">PDF • 15 pages</span>
+                        </div>
+                        
+                        <div class="download-option" onclick="downloadPresentationDeck()">
+                            <div class="download-icon">🎯</div>
+                            <h4>Presentation Deck</h4>
+                            <p>Board-ready PowerPoint presentation with key insights</p>
+                            <span class="download-size">PPTX • 12 slides</span>
+                        </div>
+                        
+                        <div class="download-option" onclick="downloadDataExport()">
+                            <div class="download-icon">📈</div>
+                            <h4>Data Export</h4>
+                            <p>Raw assessment data and benchmarking information</p>
+                            <span class="download-size">Excel • Data sheets</span>
+                        </div>
+                    </div>
+                    
+                    <div class="download-note">
+                        <p><strong>Note:</strong> All downloads include your personalized assessment results and are branded for professional sharing.</p>
+                    </div>
+                </div>
+            `);
+        }
+
+        function shareReport() {
+            const modal = createModal('Share Your AI Readiness Report', `
+                <div class="share-options">
+                    <h3>Share With Your Team</h3>
+                    <p>Choose how you'd like to share your assessment results:</p>
+                    
+                    <div class="share-grid">
+                        <div class="share-option" onclick="shareViaEmail()">
+                            <div class="share-icon">📧</div>
+                            <h4>Email Team Members</h4>
+                            <p>Send personalized emails with report summary</p>
+                        </div>
+                        
+                        <div class="share-option" onclick="generateShareLink()">
+                            <div class="share-icon">🔗</div>
+                            <h4>Generate Share Link</h4>
+                            <p>Create secure link for internal sharing</p>
+                        </div>
+                        
+                        <div class="share-option" onclick="scheduleTeamPresentation()">
+                            <div class="share-icon">👥</div>
+                            <h4>Team Presentation</h4>
+                            <p>Schedule presentation for leadership team</p>
+                        </div>
+                        
+                        <div class="share-option" onclick="exportToDashboard()">
+                            <div class="share-icon">📊</div>
+                            <h4>Executive Dashboard</h4>
+                            <p>Add to your organization's dashboard</p>
+                        </div>
+                    </div>
+                    
+                    <div class="share-form">
+                        <h4>Quick Email Share</h4>
+                        <div class="form-group">
+                            <label>Email Addresses (comma separated)</label>
+                            <input type="email" id="shareEmails" placeholder="colleague1@company.com, colleague2@company.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Message (Optional)</label>
+                            <textarea id="shareMessage" placeholder="Hi team, please review our AI readiness assessment results..."></textarea>
+                        </div>
+                        <button class="modal-btn primary" onclick="sendShareEmails()">Send Report</button>
+                    </div>
+                </div>
+            `);
+        }
+
+        // Modal creation function
+        function createModal(title, content) {
+            const modal = document.createElement('div');
+            modal.className = 'modal-overlay';
+            modal.innerHTML = `
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2>${title}</h2>
+                        <button class="modal-close" onclick="closeModal()">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        ${content}
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+            return modal;
+        }
+
+        function closeModal() {
+            const modal = document.querySelector('.modal-overlay');
+            if (modal) {
+                modal.remove();
+            }
+        }
+
+        // Consultation functions
+        function confirmConsultation() {
+            const time = document.getElementById('consultationTime').value;
+            const focus = document.getElementById('focusArea').value;
+            const notes = document.getElementById('consultationNotes').value;
+            
+            if (!time || !focus) {
+                alert('Please select a preferred time and focus area.');
+                return;
+            }
+            
+            // Simulate booking confirmation
+            closeModal();
+            showSuccessMessage('Consultation Booked!', 
+                'Thank you! We\'ll send you a calendar invitation within 2 hours with your consultation details. Our AI transformation expert will review your assessment beforehand to maximize the session value.');
+        }
+
+        // Download functions
+        function downloadExecutiveSummary() {
+            closeModal();
+            generatePDF('executive');
+        }
+
+        function downloadDetailedReport() {
+            closeModal();
+            generatePDF('detailed');
+        }
+
+        function downloadPresentationDeck() {
+            closeModal();
+            showSuccessMessage('Presentation Deck', 'Your PowerPoint presentation is being generated. This includes 12 slides with your assessment results, benchmarking data, and recommended action plans. Download will begin shortly...');
+            // Simulate download
+            setTimeout(() => {
+                const link = document.createElement('a');
+                link.href = '#';
+                link.download = 'AI_Readiness_Presentation.pptx';
+                link.click();
+            }, 2000);
+        }
+
+        function downloadDataExport() {
+            closeModal();
+            showSuccessMessage('Data Export', 'Your Excel file with raw assessment data and benchmarking information is being prepared. This includes detailed scoring, industry comparisons, and trend analysis data.');
+        }
+
+        // Share functions
+        function shareViaEmail() {
+            document.getElementById('shareEmails').focus();
+        }
+
+        function generateShareLink() {
+            const shareUrl = `https://avontade.ai/reports/${Date.now()}`;
+            navigator.clipboard.writeText(shareUrl);
+            showSuccessMessage('Share Link Generated', `Secure link copied to clipboard:\n${shareUrl}\n\nThis link will be valid for 30 days and requires authentication to access.`);
+        }
+
+        function scheduleTeamPresentation() {
+            showSuccessMessage('Team Presentation', 'Our team will contact you within 24 hours to schedule a presentation for your leadership team. We\'ll customize the presentation based on your assessment results and organizational context.');
+        }
+
+        function exportToDashboard() {
+            showSuccessMessage('Dashboard Export', 'Your AI readiness metrics have been formatted for dashboard integration. We\'ll send you the API endpoints and visualization code within 24 hours.');
+        }
+
+        function sendShareEmails() {
+            const emails = document.getElementById('shareEmails').value;
+            const message = document.getElementById('shareMessage').value;
+            
+            if (!emails) {
+                alert('Please enter at least one email address.');
+                return;
+            }
+            
+            closeModal();
+            showSuccessMessage('Report Shared', `Your AI readiness report has been sent to: ${emails}\n\nEach recipient will receive a personalized summary with your key findings and recommendations.`);
+        }
+
+        // PDF Generation function
+        function generatePDF(type) {
+            const loadingMsg = showLoadingMessage('Generating PDF Report...');
+            
+            setTimeout(() => {
+                hideLoadingMessage(loadingMsg);
+                
+                if (type === 'executive') {
+                    showSuccessMessage('Executive Summary Ready', 'Your 2-page executive summary has been generated and will download shortly. This includes your overall readiness score, key findings, and immediate action items.');
+                } else {
+                    showSuccessMessage('Detailed Report Ready', 'Your comprehensive 15-page AI readiness report has been generated. This includes detailed analysis, industry benchmarking, implementation roadmaps, and resource recommendations.');
+                }
+                
+                // Simulate PDF download
+                setTimeout(() => {
+                    const link = document.createElement('a');
+                    link.href = '#';
+                    link.download = type === 'executive' ? 'AI_Readiness_Executive_Summary.pdf' : 'AI_Readiness_Detailed_Report.pdf';
+                    link.click();
+                }, 1000);
+            }, 3000);
+        }
+
+        // Utility functions
+        function showSuccessMessage(title, message) {
+            const modal = createModal(title, `
+                <div class="success-message">
+                    <div class="success-icon">✅</div>
+                    <p>${message}</p>
+                    <button class="modal-btn primary" onclick="closeModal()">Got It</button>
+                </div>
+            `);
+        }
+
+        function showLoadingMessage(message) {
+            const modal = createModal('Processing...', `
+                <div class="loading-message">
+                    <div class="spinner"></div>
+                    <p>${message}</p>
+                </div>
+            `);
+            return modal;
+        }
+
+        function hideLoadingMessage(modal) {
+            if (modal) {
+                modal.remove();
+            }
+        }
+
+        // Event listener for analyze button
+        document.getElementById('analyzeBtn').addEventListener('click', analyzeResponses);
+    </script>
+</body>
+</html>

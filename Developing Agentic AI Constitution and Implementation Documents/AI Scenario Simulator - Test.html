@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Transformation Risk Simulator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: #2c3e50;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.2em;
+        }
+        
+        .header p {
+            margin: 0;
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .progress-bar {
+            background: rgba(255,255,255,0.3);
+            height: 6px;
+            margin-top: 20px;
+            border-radius: 3px;
+        }
+        
+        .progress-fill {
+            background: #3498db;
+            height: 100%;
+            width: 20%;
+            border-radius: 3px;
+            transition: width 0.5s ease;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .scenario-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .scenario-number {
+            color: #3498db;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .scenario-title {
+            font-size: 1.6em;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .scenario-text {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 3px solid #e74c3c;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+        
+        .slider-container {
+            margin: 20px 0;
+        }
+        
+        .scenario-slider {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: #ddd;
+            outline: none;
+            -webkit-appearance: none;
+        }
+        
+        .scenario-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #3498db;
+            cursor: pointer;
+        }
+        
+        .slider-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            font-size: 0.9em;
+            color: #666;
+        }
+        
+        .current-value {
+            text-align: center;
+            margin: 20px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        
+        .value-display {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 15px;
+            color: white;
+            margin-left: 10px;
+        }
+        
+        .risk-low { background: #27ae60; }
+        .risk-medium { background: #f39c12; }
+        .risk-high { background: #e74c3c; }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 20px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: #3498db;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #2980b9;
+        }
+        
+        .btn-secondary {
+            background: #95a5a6;
+            color: white;
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>AI Transformation Risk Simulator</h1>
+            <p>Discover your organization's AI readiness in 5 minutes</p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <div class="content">
+            <!-- Scenario 1 -->
+            <div class="scenario-card" id="scenario1">
+                <div class="scenario-number">Scenario 1 of 5</div>
+                <h2 class="scenario-title">The AI Pilot Announcement</h2>
+                <div class="scenario-text">
+                    You announce a new AI pilot program to automate routine tasks in customer service. The goal is to reduce response times and improve accuracy. How does your organization typically respond to this type of announcement?
+                </div>
+                
+                <div class="slider-container">
+                    <input type="range" min="0" max="100" value="50" class="scenario-slider" id="slider1">
+                    <div class="slider-labels">
+                        <span>Strong Resistance</span>
+                        <span>Mixed Reactions</span>
+                        <span>High Enthusiasm</span>
+                    </div>
+                </div>
+                
+                <div class="current-value">
+                    Response Level: <span class="value-display risk-medium" id="value1">50</span>
+                </div>
+            </div>
+
+            <!-- Scenario 2 -->
+            <div class="scenario-card hidden" id="scenario2">
+                <div class="scenario-number">Scenario 2 of 5</div>
+                <h2 class="scenario-title">The Skills Gap Reality</h2>
+                <div class="scenario-text">
+                    Your team realizes that 40% of current job functions could be enhanced by AI tools within 18 months. This will require new skills and ways of working. How prepared is your workforce for this transition?
+                </div>
+                
+                <div class="slider-container">
+                    <input type="range" min="0" max="100" value="50" class="scenario-slider" id="slider2">
+                    <div class="slider-labels">
+                        <span>Not Prepared</span>
+                        <span>Somewhat Ready</span>
+                        <span>Highly Prepared</span>
+                    </div>
+                </div>
+                
+                <div class="current-value">
+                    Readiness Level: <span class="value-display risk-medium" id="value2">50</span>
+                </div>
+            </div>
+
+            <!-- Scenario 3 -->
+            <div class="scenario-card hidden" id="scenario3">
+                <div class="scenario-number">Scenario 3 of 5</div>
+                <h2 class="scenario-title">The Leadership Challenge</h2>
+                <div class="scenario-text">
+                    Your board asks for an AI strategy that delivers measurable ROI within 12 months. They want to see competitive advantage and cost savings. How confident is your leadership team in developing and executing this strategy?
+                </div>
+                
+                <div class="slider-container">
+                    <input type="range" min="0" max="100" value="50" class="scenario-slider" id="slider3">
+                    <div class="slider-labels">
+                        <span>Not Confident</span>
+                        <span>Moderately Confident</span>
+                        <span>Highly Confident</span>
+                    </div>
+                </div>
+                
+                <div class="current-value">
+                    Confidence Level: <span class="value-display risk-medium" id="value3">50</span>
+                </div>
+            </div>
+
+            <!-- Scenario 4 -->
+            <div class="scenario-card hidden" id="scenario4">
+                <div class="scenario-number">Scenario 4 of 5</div>
+                <h2 class="scenario-title">The Change Management Test</h2>
+                <div class="scenario-text">
+                    A major system upgrade failed last year, causing productivity issues for 3 months and significant employee frustration. Now you're planning AI implementation. How does this past experience affect your confidence?
+                </div>
+                
+                <div class="slider-container">
+                    <input type="range" min="0" max="100" value="50" class="scenario-slider" id="slider4">
+                    <div class="slider-labels">
+                        <span>Very Concerned</span>
+                        <span>Cautiously Optimistic</span>
+                        <span>Highly Confident</span>
+                    </div>
+                </div>
+                
+                <div class="current-value">
+                    Change Confidence: <span class="value-display risk-medium" id="value4">50</span>
+                </div>
+            </div>
+
+            <!-- Scenario 5 -->
+            <div class="scenario-card hidden" id="scenario5">
+                <div class="scenario-number">Scenario 5 of 5</div>
+                <h2 class="scenario-title">The Competitive Pressure</h2>
+                <div class="scenario-text">
+                    Your main competitor announces they're using AI to reduce operational costs by 25% and improve customer satisfaction scores by 40%. Industry analysts are calling it a game-changer. What's your immediate response?
+                </div>
+                
+                <div class="slider-container">
+                    <input type="range" min="0" max="100" value="50" class="scenario-slider" id="slider5">
+                    <div class="slider-labels">
+                        <span>Panic Mode</span>
+                        <span>Measured Response</span>
+                        <span>Strategic Confidence</span>
+                    </div>
+                </div>
+                
+                <div class="current-value">
+                    Strategic Response: <span class="value-display risk-medium" id="value5">50</span>
+                </div>
+            </div>
+
+            <!-- Results -->
+            <div class="scenario-card hidden" id="results">
+                <div class="scenario-number">Analysis Complete</div>
+                <h2 class="scenario-title">Your AI Transformation Risk Profile</h2>
+                <div style="text-align: center; padding: 20px;">
+                    <div style="font-size: 3em; margin: 20px 0;" id="finalScore">--</div>
+                    <div style="font-size: 1.5em; margin: 10px 0;" id="riskLevel">Calculating...</div>
+                    <div style="margin: 20px 0;" id="riskDescription">Analyzing your responses...</div>
+                </div>
+                <div id="recommendations" style="margin-top: 30px;"></div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="navigation">
+                <button class="btn btn-secondary" id="prevBtn" disabled>Previous</button>
+                <div id="scenarioIndicator">Question 1 of 5</div>
+                <button class="btn btn-primary" id="nextBtn">Next</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentScenario = 1;
+        const totalScenarios = 5;
+        const responses = {};
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            setupSliders();
+            updateDisplay();
+        });
+
+        function setupSliders() {
+            for (let i = 1; i <= totalScenarios; i++) {
+                const slider = document.getElementById(`slider${i}`);
+                if (slider) {
+                    slider.addEventListener('input', function() {
+                        const value = parseInt(this.value);
+                        responses[`scenario${i}`] = value;
+                        updateValueDisplay(i, value);
+                    });
+                    
+                    // Initialize
+                    responses[`scenario${i}`] = 50;
+                    updateValueDisplay(i, 50);
+                }
+            }
+        }
+
+        function updateValueDisplay(scenarioNum, value) {
+            const valueElement = document.getElementById(`value${scenarioNum}`);
+            if (valueElement) {
+                valueElement.textContent = value;
+                
+                // Update color
+                valueElement.className = 'value-display ';
+                if (value <= 30) {
+                    valueElement.className += 'risk-high';
+                } else if (value <= 70) {
+                    valueElement.className += 'risk-medium';
+                } else {
+                    valueElement.className += 'risk-low';
+                }
+            }
+        }
+
+        function nextScenario() {
+            if (currentScenario < totalScenarios) {
+                document.getElementById(`scenario${currentScenario}`).classList.add('hidden');
+                currentScenario++;
+                document.getElementById(`scenario${currentScenario}`).classList.remove('hidden');
+            } else if (currentScenario === totalScenarios) {
+                // Show results
+                document.getElementById(`scenario${currentScenario}`).classList.add('hidden');
+                showResults();
+                currentScenario++;
+            }
+            updateDisplay();
+        }
+
+        function prevScenario() {
+            if (currentScenario > 1) {
+                if (currentScenario === totalScenarios + 1) {
+                    document.getElementById('results').classList.add('hidden');
+                    currentScenario--;
+                    document.getElementById(`scenario${currentScenario}`).classList.remove('hidden');
+                } else {
+                    document.getElementById(`scenario${currentScenario}`).classList.add('hidden');
+                    currentScenario--;
+                    document.getElementById(`scenario${currentScenario}`).classList.remove('hidden');
+                }
+            }
+            updateDisplay();
+        }
+
+        function updateDisplay() {
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const indicator = document.getElementById('scenarioIndicator');
+            const progressFill = document.getElementById('progressFill');
+
+            // Update buttons
+            prevBtn.disabled = currentScenario === 1;
+            
+            if (currentScenario <= totalScenarios) {
+                indicator.textContent = `Question ${currentScenario} of ${totalScenarios}`;
+                nextBtn.textContent = currentScenario === totalScenarios ? 'See Results' : 'Next';
+                nextBtn.style.display = 'block';
+            } else {
+                indicator.textContent = 'Analysis Complete';
+                nextBtn.style.display = 'none';
+            }
+
+            // Update progress
+            const progress = (currentScenario / (totalScenarios + 1)) * 100;
+            progressFill.style.width = progress + '%';
+        }
+
+        function showResults() {
+            document.getElementById('results').classList.remove('hidden');
+            
+            // Calculate average score
+            const scores = Object.values(responses);
+            const average = Math.round(scores.reduce((a, b) => a + b, 0) / scores.length);
+            
+            document.getElementById('finalScore').textContent = average;
+            
+            let riskLevel, riskDescription, recommendations;
+            
+            if (average <= 40) {
+                riskLevel = 'HIGH RISK';
+                riskDescription = 'Significant preparation needed before AI implementation';
+                recommendations = `
+                    <h3 style="color: #e74c3c;">Immediate Actions Needed:</h3>
+                    <ul style="margin: 15px 0; padding-left: 20px;">
+                        <li>Establish change management framework</li>
+                        <li>Begin leadership AI education program</li>
+                        <li>Conduct comprehensive skills assessment</li>
+                        <li>Build employee communication strategy</li>
+                    </ul>
+                `;
+            } else if (average <= 70) {
+                riskLevel = 'MEDIUM RISK';
+                riskDescription = 'Good foundation with targeted improvements needed';
+                recommendations = `
+                    <h3 style="color: #f39c12;">Strategic Improvements:</h3>
+                    <ul style="margin: 15px 0; padding-left: 20px;">
+                        <li>Strengthen change management processes</li>
+                        <li>Accelerate workforce skill development</li>
+                        <li>Enhance leadership AI strategy</li>
+                        <li>Launch pilot AI programs</li>
+                    </ul>
+                `;
+            } else {
+                riskLevel = 'LOW RISK';
+                riskDescription = 'Strong readiness for AI transformation';
+                recommendations = `
+                    <h3 style="color: #27ae60;">Ready to Scale:</h3>
+                    <ul style="margin: 15px 0; padding-left: 20px;">
+                        <li>Begin comprehensive AI implementation</li>
+                        <li>Establish AI governance framework</li>
+                        <li>Create centers of excellence</li>
+                        <li>Measure and optimize ROI</li>
+                    </ul>
+                `;
+            }
+            
+            document.getElementById('riskLevel').textContent = riskLevel;
+            document.getElementById('riskDescription').textContent = riskDescription;
+            document.getElementById('recommendations').innerHTML = recommendations;
+        }
+
+        // Event listeners
+        document.getElementById('nextBtn').addEventListener('click', nextScenario);
+        document.getElementById('prevBtn').addEventListener('click', prevScenario);
+    </script>
+</body>
+</html>

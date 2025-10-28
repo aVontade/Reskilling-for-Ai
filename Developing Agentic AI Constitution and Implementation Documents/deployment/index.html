@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Transformation Readiness Assessment | Avontade Change Management Institute</title>
+    <meta name="description" content="Assess your organization's AI transformation readiness with our comprehensive 5-minute evaluation. Get personalized recommendations from change management experts.">
+    <meta name="keywords" content="AI transformation, change management, organizational readiness, AI assessment, digital transformation">
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+    <link rel="stylesheet" href="assets/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="brand-section">
+                <img src="assets/avontade-logo.svg" alt="Avontade Change Management Institute" class="brand-logo">
+                <div class="brand-text">
+                    <h1>AI Transformation Readiness Assessment</h1>
+                    <p>Discover your organization's AI readiness in 5 minutes</p>
+                </div>
+            </div>
+            <div class="completion-indicator">
+                <div class="completion-bar">
+                    <div class="completion-fill" id="completionFill"></div>
+                </div>
+                <div class="completion-text" id="completionText">0 of 5 scenarios completed</div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="intro-section">
+                <h2>Executive AI Readiness Assessment</h2>
+                <p>
+                    Use the sliders below to indicate how your organization would typically respond to each scenario. 
+                    Your responses will be analyzed to identify risk patterns and provide personalized recommendations 
+                    for your AI transformation journey.
+                </p>
+            </div>
+
+            <!-- Scenario 1 -->
+            <div class="scenario-card">
+                <div class="scenario-number">
+                    <div class="scenario-icon">1</div>
+                    The AI Pilot Announcement
+                </div>
+                <h2 class="scenario-title">Organizational Response to AI Initiative</h2>
+                <div class="scenario-text">
+                    You announce a new AI pilot program to automate routine tasks in customer service. The goal is to reduce response times by 40% and improve accuracy. The pilot will affect 50+ employees and requires new workflows. How does your organization typically respond to this type of transformational announcement?
+                </div>
+                
+                <div class="slider-container">
+                    <input type="range" min="0" max="100" value="50" class="scenario-slider" id="slider1">
+                    <div class="slider-labels">
+                        <span>Strong Resistance<br><small>Rumors, fear, productivity drops</small></span>
+                        <span>Mixed Reactions<br><small>Some enthusiasm, some worry</small></span>
+                        <span>High Enthusiasm<br><small>Volunteers, proactive suggestions</small></span>
+                    </div>
+                </div>
+                
+                <div class="current-value">
+                    Organizational Response Level: <span class="value-indicator risk-medium" id="value1">50</span>
+                </div>
+            </div>
+
+            <!-- Scenario 2 -->
+            <div class="scenario-card">
+                <div class="scenario-number">
+                    <div class="scenario-icon">2</div>
+                    The Skills Gap Reality
+                </div>
+                <h2 class="scenario-title">Workforce Preparation for AI Integration</h2>
+                <div class="scenario-text">
+                    Analysis reveals that 40% of current job functions could be enhanced by AI tools within 18 months. This will require employees to learn new skills, work alongside AI systems, and adapt their daily workflows. Some roles will be eliminated, others transformed, and new positions created. How prepared is your workforce for this transition?
+                </div>
+                
+                <div class="slider-container">
+                    <input type="range" min="0" max="100" value="50" class="scenario-slider" id="slider2">
+                    <div class="slider-labels">
+                        <span>Not Prepared<br><small>Panic, fear of job loss</small></span>
+                        <span>Somewhat Ready<br><small>Mixed confidence levels</small></span>
+                        <span>Highly Prepared<br><small>Already experimenting with AI</small></span>
+                    </div>
+                </div>
+                
+                <div class="current-value">
+                    Workforce Readiness Level: <span class="value-indicator risk-medium" id="value2">50</span>
+                </div>
+            </div>
+
+            <!-- Scenario 3 -->
+            <div class="scenario-card">
+                <div class="scenario-number">
+                    <div class="scenario-icon">3</div>
+                    The Leadership Challenge
+                </div>
+                <h2 class="scenario-title">Strategic AI Implementation Capability</h2>
+                <div class="scenario-text">
+                    Your board of directors asks for a comprehensive AI strategy that delivers measurable ROI within 12 months. They want to see competitive advantage, cost savings, and revenue growth. The strategy must address technology, people, processes, and governance. How confident is your leadership team in developing and executing this strategic AI transformation?
+                </div>
+                
+                <div class="slider-container">
+                    <input type="range" min="0" max="100" value="50" class="scenario-slider" id="slider3">
+                    <div class="slider-labels">
+                        <span>Not Confident<br><small>Limited AI knowledge, hopes for best</small></span>
+                        <span>Moderately Confident<br><small>Some AI awareness, cautious approach</small></span>
+                        <span>Highly Confident<br><small>AI-savvy leadership, clear vision</small></span>
+                    </div>
+                </div>
+                
+                <div class="current-value">
+                    Leadership Confidence Level: <span class="value-indicator risk-medium" id="value3">50</span>
+                </div>
+            </div>
+
+            <!-- Scenario 4 -->
+            <div class="scenario-card">
+                <div class="scenario-number">
+                    <div class="scenario-icon">4</div>
+                    The Change Management Test
+                </div>
+                <h2 class="scenario-title">Organizational Change Capability Assessment</h2>
+                <div class="scenario-text">
+                    A major system upgrade failed last year, causing 3 months of productivity issues, employee frustration, and customer complaints. The project went over budget by 40% and delivered only 60% of promised benefits. Now you're planning AI implementation that will be even more complex and transformational. How does this past experience affect your confidence in managing the AI transformation?
+                </div>
+                
+                <div class="slider-container">
+                    <input type="range" min="0" max="100" value="50" class="scenario-slider" id="slider4">
+                    <div class="slider-labels">
+                        <span>Very Concerned<br><small>Expect similar problems, risk-averse</small></span>
+                        <span>Cautiously Optimistic<br><small>Learned lessons, improved processes</small></span>
+                        <span>Highly Confident<br><small>Failure was valuable learning experience</small></span>
+                    </div>
+                </div>
+                
+                <div class="current-value">
+                    Change Management Confidence: <span class="value-indicator risk-medium" id="value4">50</span>
+                </div>
+            </div>
+
+            <!-- Scenario 5 -->
+            <div class="scenario-card">
+                <div class="scenario-number">
+                    <div class="scenario-icon">5</div>
+                    The Competitive Pressure
+                </div>
+                <h2 class="scenario-title">Strategic Response to Market Disruption</h2>
+                <div class="scenario-text">
+                    Your main competitor announces they're using AI to reduce operational costs by 25%, improve customer satisfaction scores by 40%, and launch new AI-powered products. Industry analysts are calling it a game-changer that will force all players to adapt or lose market share. Media coverage is extensive and customers are asking about your AI capabilities. What's your immediate strategic response?
+                </div>
+                
+                <div class="slider-container">
+                    <input type="range" min="0" max="100" value="50" class="scenario-slider" id="slider5">
+                    <div class="slider-labels">
+                        <span>Panic Mode<br><small>Rush to copy without planning</small></span>
+                        <span>Measured Response<br><small>Accelerate existing plans</small></span>
+                        <span>Strategic Confidence<br><small>Already ahead or on par</small></span>
+                    </div>
+                </div>
+                
+                <div class="current-value">
+                    Strategic Response Level: <span class="value-indicator risk-medium" id="value5">50</span>
+                </div>
+            </div>
+
+            <!-- Executive Dashboard -->
+            <div class="executive-dashboard" id="executiveDashboard">
+                <h2>AI Readiness Executive Dashboard</h2>
+                
+                <div class="dashboard-grid">
+                    <!-- Radar Chart -->
+                    <div class="chart-container">
+                        <h3>AI Transformation Readiness Profile</h3>
+                        <div class="radar-chart-wrapper">
+                            <canvas id="radarChart" width="400" height="400"></canvas>
+                        </div>
+                        <div class="chart-legend">
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: #3498db;"></div>
+                                <span>Current State</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: #27ae60;"></div>
+                                <span>Target State</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Risk Matrix -->
+                    <div class="chart-container">
+                        <h3>Risk-Impact Matrix</h3>
+                        <div class="risk-matrix" id="riskMatrix">
+                            <div class="matrix-labels">
+                                <div class="y-label">Impact on Success</div>
+                                <div class="x-label">Likelihood of Risk</div>
+                            </div>
+                            <div class="matrix-grid">
+                                <div class="matrix-quadrant high-impact low-risk">
+                                    <span class="quadrant-label">Monitor</span>
+                                </div>
+                                <div class="matrix-quadrant high-impact high-risk">
+                                    <span class="quadrant-label">Critical</span>
+                                </div>
+                                <div class="matrix-quadrant low-impact low-risk">
+                                    <span class="quadrant-label">Accept</span>
+                                </div>
+                                <div class="matrix-quadrant low-impact high-risk">
+                                    <span class="quadrant-label">Mitigate</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Executive Scorecard Table -->
+                <div class="scorecard-container">
+                    <h3>AI Readiness Scorecard</h3>
+                    <div class="scorecard-table">
+                        <div class="scorecard-header">
+                            <div class="header-cell dimension">Capability Dimension</div>
+                            <div class="header-cell score">Current Score</div>
+                            <div class="header-cell status">Status</div>
+                            <div class="header-cell trend">Trend</div>
+                            <div class="header-cell benchmark">Industry Benchmark</div>
+                            <div class="header-cell gap">Gap Analysis</div>
+                        </div>
+                        
+                        <div class="scorecard-row" id="row1">
+                            <div class="cell dimension-cell">
+                                <div class="dimension-icon">🔄</div>
+                                <div class="dimension-info">
+                                    <div class="dimension-title">Change Response</div>
+                                    <div class="dimension-subtitle">Organizational Readiness</div>
+                                </div>
+                            </div>
+                            <div class="cell score-cell">
+                                <div class="score-display risk-medium" id="tableScore1">50</div>
+                                <div class="score-bar">
+                                    <div class="score-fill risk-medium" id="scoreFill1" style="width: 50%;"></div>
+                                </div>
+                            </div>
+                            <div class="cell status-cell">
+                                <div class="status-badge risk-medium" id="status1">Developing</div>
+                            </div>
+                            <div class="cell trend-cell">
+                                <div class="trend-indicator-large" id="tableTrend1">→</div>
+                            </div>
+                            <div class="cell benchmark-cell">
+                                <div class="benchmark-score">75</div>
+                                <div class="benchmark-label">Industry Avg</div>
+                            </div>
+                            <div class="cell gap-cell">
+                                <div class="gap-indicator" id="gap1">-25</div>
+                                <div class="gap-label">Below Target</div>
+                            </div>
+                        </div>
+
+                        <div class="scorecard-row" id="row2">
+                            <div class="cell dimension-cell">
+                                <div class="dimension-icon">🎓</div>
+                                <div class="dimension-info">
+                                    <div class="dimension-title">Skills Readiness</div>
+                                    <div class="dimension-subtitle">Workforce Preparation</div>
+                                </div>
+                            </div>
+                            <div class="cell score-cell">
+                                <div class="score-display risk-medium" id="tableScore2">50</div>
+                                <div class="score-bar">
+                                    <div class="score-fill risk-medium" id="scoreFill2" style="width: 50%;"></div>
+                                </div>
+                            </div>
+                            <div class="cell status-cell">
+                                <div class="status-badge risk-medium" id="status2">Developing</div>
+                            </div>
+                            <div class="cell trend-cell">
+                                <div class="trend-indicator-large" id="tableTrend2">→</div>
+                            </div>
+                            <div class="cell benchmark-cell">
+                                <div class="benchmark-score">70</div>
+                                <div class="benchmark-label">Industry Avg</div>
+                            </div>
+                            <div class="cell gap-cell">
+                                <div class="gap-indicator" id="gap2">-20</div>
+                                <div class="gap-label">Below Target</div>
+                            </div>
+                        </div>
+
+                        <div class="scorecard-row" id="row3">
+                            <div class="cell dimension-cell">
+                                <div class="dimension-icon">👑</div>
+                                <div class="dimension-info">
+                                    <div class="dimension-title">Leadership</div>
+                                    <div class="dimension-subtitle">Strategic Capability</div>
+                                </div>
+                            </div>
+                            <div class="cell score-cell">
+                                <div class="score-display risk-medium" id="tableScore3">50</div>
+                                <div class="score-bar">
+                                    <div class="score-fill risk-medium" id="scoreFill3" style="width: 50%;"></div>
+                                </div>
+                            </div>
+                            <div class="cell status-cell">
+                                <div class="status-badge risk-medium" id="status3">Developing</div>
+                            </div>
+                            <div class="cell trend-cell">
+                                <div class="trend-indicator-large" id="tableTrend3">→</div>
+                            </div>
+                            <div class="cell benchmark-cell">
+                                <div class="benchmark-score">80</div>
+                                <div class="benchmark-label">Industry Avg</div>
+                            </div>
+                            <div class="cell gap-cell">
+                                <div class="gap-indicator" id="gap3">-30</div>
+                                <div class="gap-label">Below Target</div>
+                            </div>
+                        </div>
+
+                        <div class="scorecard-row" id="row4">
+                            <div class="cell dimension-cell">
+                                <div class="dimension-icon">⚙️</div>
+                                <div class="dimension-info">
+                                    <div class="dimension-title">Change Management</div>
+                                    <div class="dimension-subtitle">Process Maturity</div>
+                                </div>
+                            </div>
+                            <div class="cell score-cell">
+                                <div class="score-display risk-medium" id="tableScore4">50</div>
+                                <div class="score-bar">
+                                    <div class="score-fill risk-medium" id="scoreFill4" style="width: 50%;"></div>
+                                </div>
+                            </div>
+                            <div class="cell status-cell">
+                                <div class="status-badge risk-medium" id="status4">Developing</div>
+                            </div>
+                            <div class="cell trend-cell">
+                                <div class="trend-indicator-large" id="tableTrend4">→</div>
+                            </div>
+                            <div class="cell benchmark-cell">
+                                <div class="benchmark-score">72</div>
+                                <div class="benchmark-label">Industry Avg</div>
+                            </div>
+                            <div class="cell gap-cell">
+                                <div class="gap-indicator" id="gap4">-22</div>
+                                <div class="gap-label">Below Target</div>
+                            </div>
+                        </div>
+
+                        <div class="scorecard-row" id="row5">
+                            <div class="cell dimension-cell">
+                                <div class="dimension-icon">🎯</div>
+                                <div class="dimension-info">
+                                    <div class="dimension-title">Competitive Position</div>
+                                    <div class="dimension-subtitle">Market Response</div>
+                                </div>
+                            </div>
+                            <div class="cell score-cell">
+                                <div class="score-display risk-medium" id="tableScore5">50</div>
+                                <div class="score-bar">
+                                    <div class="score-fill risk-medium" id="scoreFill5" style="width: 50%;"></div>
+                                </div>
+                            </div>
+                            <div class="cell status-cell">
+                                <div class="status-badge risk-medium" id="status5">Developing</div>
+                            </div>
+                            <div class="cell trend-cell">
+                                <div class="trend-indicator-large" id="tableTrend5">→</div>
+                            </div>
+                            <div class="cell benchmark-cell">
+                                <div class="benchmark-score">68</div>
+                                <div class="benchmark-label">Industry Avg</div>
+                            </div>
+                            <div class="cell gap-cell">
+                                <div class="gap-indicator" id="gap5">-18</div>
+                                <div class="gap-label">Below Target</div>
+                            </div>
+                        </div>
+
+                        <!-- Summary Row -->
+                        <div class="scorecard-summary">
+                            <div class="summary-cell">
+                                <div class="summary-title">Overall AI Readiness</div>
+                            </div>
+                            <div class="summary-score">
+                                <div class="overall-score risk-medium" id="overallScore">50</div>
+                                <div class="overall-grade" id="overallGrade">C</div>
+                            </div>
+                            <div class="summary-status">
+                                <div class="status-badge risk-medium" id="overallStatus">Developing</div>
+                            </div>
+                            <div class="summary-recommendation" id="summaryRecommendation">
+                                Focus on leadership development and change management processes
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Key Insights Panel -->
+                <div class="insights-panel">
+                    <h3>Key Strategic Insights</h3>
+                    <div class="insights-grid" id="insightsGrid">
+                        <div class="insight-card strength">
+                            <div class="insight-icon">💪</div>
+                            <div class="insight-content">
+                                <h4>Top Strength</h4>
+                                <p id="topStrength">Analyzing responses...</p>
+                            </div>
+                        </div>
+                        <div class="insight-card risk">
+                            <div class="insight-icon">⚠️</div>
+                            <div class="insight-content">
+                                <h4>Critical Risk</h4>
+                                <p id="criticalRisk">Analyzing responses...</p>
+                            </div>
+                        </div>
+                        <div class="insight-card opportunity">
+                            <div class="insight-icon">🎯</div>
+                            <div class="insight-content">
+                                <h4>Quick Win</h4>
+                                <p id="quickWin">Analyzing responses...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Organization Information -->
+            <div class="organization-section">
+                <h2>Organization Profile</h2>
+                <p style="margin-bottom: 25px; color: #666;">Help us provide more targeted recommendations by sharing some basic information about your organization.</p>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="orgSize">Organization Size</label>
+                        <select id="orgSize" required>
+                            <option value="">Select organization size</option>
+                            <option value="50-200">50-200 employees</option>
+                            <option value="200-500">200-500 employees</option>
+                            <option value="500-1000">500-1,000 employees</option>
+                            <option value="1000-5000">1,000-5,000 employees</option>
+                            <option value="5000+">5,000+ employees</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="industry">Industry</label>
+                        <select id="industry" required>
+                            <option value="">Select your industry</option>
+                            <option value="Financial Services">Financial Services</option>
+                            <option value="Healthcare">Healthcare</option>
+                            <option value="Manufacturing">Manufacturing</option>
+                            <option value="Technology">Technology</option>
+                            <option value="Retail">Retail</option>
+                            <option value="Professional Services">Professional Services</option>
+                            <option value="Education">Education</option>
+                            <option value="Government">Government</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="role">Your Role</label>
+                        <select id="role" required>
+                            <option value="">Select your role</option>
+                            <option value="CEO">CEO</option>
+                            <option value="COO">COO</option>
+                            <option value="CTO">CTO</option>
+                            <option value="CHRO">CHRO</option>
+                            <option value="VP">Vice President</option>
+                            <option value="Director">Director</option>
+                            <option value="Manager">Manager</option>
+                            <option value="Consultant">Consultant</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="your.email@company.com" required>
+                    </div>
+                </div>
+
+                <!-- Enhanced Analysis Section -->
+                <div style="margin-top: 30px; padding: 25px; background: white; border-radius: 10px; border-left: 3px solid #27ae60;">
+                    <h3 style="color: #2c3e50; margin-bottom: 15px; display: flex; align-items: center;">
+                        <span style="background: #27ae60; color: white; border-radius: 50%; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; margin-right: 10px; font-size: 0.8em;">+</span>
+                        Enhanced Analysis (Optional)
+                    </h3>
+                    <p style="color: #666; margin-bottom: 20px; font-size: 0.95em;">
+                        Provide your company website or LinkedIn page for deeper AI-powered analysis of your organization's digital presence, culture, and strategic positioning.
+                    </p>
+                    
+                    <div class="form-group">
+                        <label for="companyUrl">Company Website or LinkedIn URL</label>
+                        <input type="url" id="companyUrl" placeholder="https://www.yourcompany.com or https://linkedin.com/company/yourcompany">
+                        <small style="color: #666; font-size: 0.85em; margin-top: 5px; display: block;">
+                            Our AI will analyze public information to provide more personalized recommendations
+                        </small>
+                    </div>
+                    
+                    <div class="url-analysis-preview" id="urlAnalysisPreview" style="display: none; margin-top: 15px; padding: 15px; background: #f8f9fa; border-radius: 8px; border-left: 3px solid #3498db;">
+                        <div id="urlAnalysisHeader" style="display: flex; align-items: center; margin-bottom: 10px;">
+                            <div class="mini-spinner" id="urlSpinner" style="width: 16px; height: 16px; border: 2px solid #f3f3f3; border-top: 2px solid #3498db; border-radius: 50%; animation: spin 1s linear infinite; margin-right: 10px;"></div>
+                            <span id="urlAnalysisStatus" style="color: #3498db; font-weight: 600; font-size: 0.9em;">Analyzing URL...</span>
+                        </div>
+                        <div id="urlAnalysisResult" style="font-size: 0.85em; color: #666;"></div>
+                    </div>
+                </div>
+
+                <!-- Additional Context Section -->
+                <div style="margin-top: 25px; padding: 25px; background: white; border-radius: 10px; border-left: 3px solid #f39c12;">
+                    <h3 style="color: #2c3e50; margin-bottom: 15px; display: flex; align-items: center;">
+                        <span style="background: #f39c12; color: white; border-radius: 50%; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; margin-right: 10px; font-size: 0.8em;">?</span>
+                        Additional Context (Optional)
+                    </h3>
+                    
+                    <div class="form-group">
+                        <label for="additionalContext">Specific Challenges or Goals</label>
+                        <textarea id="additionalContext" rows="3" placeholder="e.g., We're planning a digital transformation, facing competitive pressure from fintech startups, need to improve customer experience..." style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 1em; resize: vertical; font-family: inherit;"></textarea>
+                        <small style="color: #666; font-size: 0.85em; margin-top: 5px; display: block;">
+                            Share any specific context that will help us provide more targeted recommendations
+                        </small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analysis Section -->
+            <div class="analyze-section">
+                <h2>Ready for Your AI Risk Analysis?</h2>
+                <p>Our AI will analyze your responses to identify risk patterns and provide personalized recommendations for your transformation journey.</p>
+                <button class="analyze-btn" id="analyzeBtn" disabled>Analyze My AI Readiness</button>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <img src="assets/avontade-logo.svg" alt="Avontade" class="footer-logo">
+                    <p>Empowering organizations to navigate AI transformation with confidence</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-section">
+                        <h4>Services</h4>
+                        <ul>
+                            <li><a href="#assessment">AI Readiness Assessment</a></li>
+                            <li><a href="#consulting">Change Management Consulting</a></li>
+                            <li><a href="#training">Leadership Training</a></li>
+                            <li><a href="#pilot">Pilot Programs</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Resources</h4>
+                        <ul>
+                            <li><a href="#frameworks">Change Frameworks</a></li>
+                            <li><a href="#research">Research & Insights</a></li>
+                            <li><a href="#case-studies">Case Studies</a></li>
+                            <li><a href="#blog">Blog</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Company</h4>
+                        <ul>
+                            <li><a href="#about">About Us</a></li>
+                            <li><a href="#team">Our Team</a></li>
+                            <li><a href="#contact">Contact</a></li>
+                            <li><a href="#careers">Careers</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Avontade Change Management Institute. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#privacy">Privacy Policy</a>
+                    <a href="#terms">Terms of Service</a>
+                    <a href="#cookies">Cookie Policy</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="assets/script.js"></script>
+</body>
+</html>
